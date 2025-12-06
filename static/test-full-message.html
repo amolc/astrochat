@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Full Message TTS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .test-message {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #007bff;
+        }
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .status {
+            text-align: center;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #007bff;
+        }
+        .log-entry.error {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+        .log-entry.success {
+            border-left-color: #28a745;
+            background: #f8fff8;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎵 Full Message TTS Test</h1>
+        <p>This page tests the new full message TTS approach where the entire message is sent to the server and base64 audio is returned.</p>
+        
+        <div class="test-message">
+            <strong>Test Message:</strong><br>
+            <span id="test-text">Hello! This is a test of the new full message text-to-speech system. The entire message is sent to the server at once, and we receive a complete audio file in base64 format. This should be much more efficient than the previous chunk-based approach.</span>
+        </div>
+        
+        <div class="controls">
+            <button id="play-full-message" onclick="testFullMessageTTS()">🔊 Play Full Message</button>
+            <button id="play-chunked" onclick="testChunkedTTS()">⚡ Play Chunked (Old)</button>
+            <button id="stop-audio" onclick="stopAudio()">⏹️ Stop Audio</button>
+        </div>
+        
+        <div id="status" class="status" style="display: none;"></div>
+        
+        <div class="log" id="log">
+            <strong>📝 Test Log:</strong>
+            <div id="log-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const API_URL = 'http://127.0.0.1:8000/';
+        let currentAudio = null;
+        let isPlaying = false;
+
+        // Logging function
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry ${type}`;
+            logEntry.innerHTML = `<strong>[${timestamp}]</strong> ${message}`;
+            document.getElementById('log-content').appendChild(logEntry);
+            document.getElementById('log').scrollTop = document.getElementById('log').scrollHeight;
+        }
+
+        // Status update function
+        function updateStatus(message, type) {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+            statusEl.style.display = 'block';
+        }
+
+        // Clear status
+        function clearStatus() {
+            document.getElementById('status').style.display = 'none';
+        }
+
+        // Build request body for full message
+        function buildFullMessageRequestBody(message) {
+            const formattedMessage = message.replace(/IVYBEARS®/g, "ivy bears");
+            return {
+                text: formattedMessage,
+                language_code: "en-US",
+                voice_name: "en-US-Chirp3-HD-Leda",
+                audioEncoding: "LINEAR16",
+                full_message: true
+            };
+        }
+
+        // Build request body for chunked approach
+        function buildRequestBody(message) {
+            const formattedMessage = message.replace(/IVYBEARS®/g, "ivy bears");
+            return {
+                text: formattedMessage,
+                language_code: "en-US",
+                voice_name: "en-US-Chirp3-HD-Leda",
+                audioEncoding: "LINEAR16"
+            };
+        }
+
+        // Test full message TTS
+        async function testFullMessageTTS() {
+            try {
+                log('🚀 Starting full message TTS test...', 'info');
+                updateStatus('Processing full message...', 'info');
+                
+                const message = document.getElementById('test-text').textContent;
+                const requestBody = buildFullMessageRequestBody(message);
+                
+                log(`📤 Sending full message to server: "${message.substring(0, 50)}..."`, 'info');
+                log(`📊 Request body: ${JSON.stringify(requestBody, null, 2)}`, 'info');
+                
+                const startTime = performance.now();
+                
+                const response = await fetch(API_URL + 'api/tts/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestBody),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
+                
+                log(`⏱️ Server response time: ${duration}ms`, 'success');
+                log(`📥 Response received: ${JSON.stringify(data, null, 2)}`, 'success');
+                
+                if (data.success && data.audioContent) {
+                    log(`🎵 Audio generated successfully! Length: ${data.audioContent.length} characters`, 'success');
+                    updateStatus('Playing full message audio...', 'success');
+                    
+                    // Play the audio
+                    await playAudioBase64(data.audioContent);
+                    log('✅ Full message TTS test completed successfully!', 'success');
+                } else {
+                    throw new Error(data.error || 'Failed to generate audio');
+                }
+                
+            } catch (error) {
+                log(`❌ Full message TTS test failed: ${error.message}`, 'error');
+                updateStatus(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Test chunked TTS (old approach)
+        async function testChunkedTTS() {
+            try {
+                log('🚀 Starting chunked TTS test...', 'info');
+                updateStatus('Processing chunked message...', 'info');
+                
+                const message = document.getElementById('test-text').textContent;
+                const words = message.split(' ');
+                const chunkSize = 10;
+                
+                log(`📊 Message split into ${Math.ceil(words.length / chunkSize)} chunks`, 'info');
+                
+                const startTime = performance.now();
+                let totalAudioLength = 0;
+                
+                for (let i = 0; i < words.length; i += chunkSize) {
+                    const chunk = words.slice(i, i + chunkSize).join(' ');
+                    log(`📤 Processing chunk ${Math.floor(i / chunkSize) + 1}: "${chunk}"`, 'info');
+                    
+                    const requestBody = buildRequestBody(chunk);
+                    
+                    const response = await fetch(API_URL + 'api/tts/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(requestBody),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    
+                    if (data.audioContent) {
+                        totalAudioLength += data.audioContent.length;
+                        log(`✅ Chunk ${Math.floor(i / chunkSize) + 1} completed (audio length: ${data.audioContent.length})`, 'success');
+                    } else {
+                        throw new Error(data.error || 'Failed to generate audio for chunk');
+                    }
+                }
+                
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
+                
+                log(`⏱️ Total chunked response time: ${duration}ms`, 'success');
+                log(`📊 Total audio length: ${totalAudioLength} characters`, 'success');
+                updateStatus('Chunked processing completed!', 'success');
+                
+            } catch (error) {
+                log(`❌ Chunked TTS test failed: ${error.message}`, 'error');
+                updateStatus(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Play audio from base64
+        async function playAudioBase64(audioBase64) {
+            try {
+                log('🔊 Converting base64 to audio blob...', 'info');
+                
+                // Convert base64 to audio blob
+                const audioBlob = new Blob([Uint8Array.from(atob(audioBase64), (c) => c.charCodeAt(0))], {
+                    type: 'audio/wav',
+                });
+                
+                const audioUrl = URL.createObjectURL(audioBlob);
+                
+                // Stop any existing audio
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio = null;
+                }
+                
+                // Create and play audio
+                currentAudio = new Audio(audioUrl);
+                isPlaying = true;
+                
+                currentAudio.addEventListener('ended', () => {
+                    log('🎵 Audio playback completed', 'success');
+                    isPlaying = false;
+                    currentAudio = null;
+                    URL.revokeObjectURL(audioUrl);
+                    updateStatus('Audio playback completed!', 'success');
+                });
+                
+                currentAudio.addEventListener('error', (e) => {
+                    log(`❌ Audio playback error: ${e.message}`, 'error');
+                    isPlaying = false;
+                    currentAudio = null;
+                    URL.revokeObjectURL(audioUrl);
+                    updateStatus('Audio playback error!', 'error');
+                });
+                
+                await currentAudio.play();
+                log('🎵 Audio playback started', 'success');
+                
+            } catch (error) {
+                log(`❌ Error playing audio: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        // Stop audio
+        function stopAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+                isPlaying = false;
+                log('⏹️ Audio playback stopped', 'info');
+                updateStatus('Audio stopped', 'info');
+            } else {
+                log('ℹ️ No audio playing', 'info');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            log('🎯 Full Message TTS Test Page Loaded', 'success');
+            log(`🌐 API URL: ${API_URL}`, 'info');
+            updateStatus('Ready to test TTS systems', 'info');
+        });
+    </script>
+</body>
+</html>

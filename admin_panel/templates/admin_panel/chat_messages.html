@@ -1,0 +1,222 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">{{ title }}</h1>
+        <div class="text-muted">
+            {{ total_messages }} messages across {{ total_sessions }} sessions
+        </div>
+    </div>
+
+    <!-- Error Message -->
+    {% if error_message %}
+    <div class="alert alert-danger" role="alert">
+        <i class="fas fa-exclamation-triangle"></i>
+        {{ error_message }}
+        <br><small>Please check if the vector database service is running and try refreshing the page.</small>
+    </div>
+    {% endif %}
+
+    <!-- Filters -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Filters</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" class="row">
+                <div class="col-md-4">
+                    <label for="session" class="form-label">Session ID</label>
+                    <input type="text" class="form-control" id="session" name="session" 
+                           value="{{ current_session_filter }}" placeholder="Search by session ID">
+                </div>
+                <div class="col-md-3">
+                    <label for="message_id" class="form-label">Message ID / Session ID</label>
+                    <input type="text" class="form-control" id="message_id" name="message_id"
+                           value="{{ current_message_id_filter }}" placeholder="Search by message ID">
+                </div>
+                <div class="col-md-3">
+                    <label for="type" class="form-label">Message Type</label>
+                    <select class="form-control" id="type" name="type">
+                        <option value="">All Types</option>
+                        {% for msg_type in all_message_types %}
+                            <option value="{{ msg_type }}" {% if current_type_filter == msg_type %}selected{% endif %}>
+                                {% if msg_type == 'user' %}User
+                                {% elif msg_type == 'bot' %}Bot
+                                {% elif msg_type == 'cache' %}Cache
+                                {% elif msg_type == 'questionbank' %}Question Bank
+                                {% else %}{{ msg_type|title }}
+                                {% endif %}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary me-2">Filter</button>
+                    <a href="{% url 'admin_panel:admin_chat_messages' %}" class="btn btn-secondary">Clear</a>
+                </div>
+                <div class="col-md-12 mt-3">
+                    <label for="query" class="form-label">Query</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="query" name="query"
+                               value="{{ current_query_filter }}" placeholder="Search by query text">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- All Messages Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">All Chat Messages</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Session ID</th>
+                            <th>Message ID</th>
+                            <th>Type</th>
+                            <th>Query</th>
+                            <th>Content</th>
+                            <th>Response Time</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                            <th>IP Address</th>
+                            <th>User Agent</th>
+                            <th>Language</th>
+                            <th>Country</th>
+                            <th>Device</th>
+                            <th>OS</th>
+                            <th>Browser Lang</th>
+                            <th>Screen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for message in messages %}
+                        <tr>
+                            <td>
+                                <small>{{ message.timestamp|date:"M d, Y H:i:s" }}</small>
+                            </td>
+                            <td>
+                                <code>{{ message.session_id|truncatechars:20 }}</code>
+                            </td>
+                            <td>
+                                {% if message.message_id %}
+                                    <code title="Message ID">{{ message.message_id|truncatechars:26 }}</code>
+                                {% elif message.original_message_id %}
+                                    <code title="Original Message ID">{{ message.original_message_id|truncatechars:26 }}</code>
+                                {% else %}
+                                    <small>-</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if message.message_type == 'user' %}
+                                    <span class="badge badge-success">User</span>
+                                {% elif message.message_type == 'bot' %}
+                                    <span class="badge badge-primary">Bot</span>
+                                {% elif message.message_type == 'cache' %}
+                                    <span class="badge badge-info">Cache</span>
+                                {% elif message.message_type == 'questionbank' %}
+                                    <span class="badge badge-warning">Question Bank</span>
+                                {% else %}
+                                    <span class="badge badge-secondary">{{ message.message_type }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div style="max-width: 300px; word-wrap: break-word;">
+                                    {{ message.query|truncatechars:150 }}
+                                </div>
+                            </td>
+                            <td>
+                                <div style="max-width: 400px; word-wrap: break-word;">
+                                    {{ message.content|truncatechars:200 }}
+                                </div>
+                            </td>
+                            <td>
+                                {% if message.response_time %}
+                                    <small>{{ message.response_time|floatformat:2 }}s</small>
+                                {% else %}
+                                    <small>-</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if message.start_time %}
+                                    <small>{{ message.start_time }}</small>
+                                {% else %}
+                                    <small>-</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if message.end_time %}
+                                    <small>{{ message.end_time }}</small>
+                                {% else %}
+                                    <small>-</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <small>{{ message.ip_address|default:"-" }}</small>
+                            </td>
+                            <td>
+                                <small>{{ message.user_agent|truncatechars:30|default:"-" }}</small>
+                            </td>
+                            <td>
+                                <small>{{ message.lang|default:"-" }}</small>
+                            </td>
+                            <td>
+                                <small>{{ message.country|default:"-" }}</small>
+                            </td>
+                            <td>
+                                <small>{{ message.device_type|default:"-" }}</small>
+                            </td>
+                            <td>
+                                <small>{{ message.os_info|default:"-" }}</small>
+                            </td>
+                            <td>
+                                <small>{{ message.browser_lang|default:"-" }}</small>
+                            </td>
+                            <td>
+                                <small>{{ message.screen_resolution|default:"-" }}</small>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="16" class="text-center">
+                                No chat messages found.
+                                <a href="{% url 'admin_panel:admin_chat_messages' %}" class="ms-2">Clear filters</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.badge {
+    font-size: 0.75em;
+}
+
+code {
+    font-size: 0.85em;
+    background-color: #f1f3f4;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.table th {
+    background-color: #f8f9fc;
+    border-top: none;
+}
+</style>
+{% endblock %}

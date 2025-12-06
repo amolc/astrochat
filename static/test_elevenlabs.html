@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElevenLabs TTS Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+        }
+        audio {
+            width: 100%;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ElevenLabs Text-to-Speech Test</h1>
+        
+        <div class="test-section">
+            <h3>API Key Test</h3>
+            <button onclick="testApiKey()">Test API Key Validity</button>
+            <div id="apiKeyStatus" class="status" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Text-to-Speech Test</h3>
+            <textarea id="testText" placeholder="Enter text to convert to speech...">Hello, this is a test of the ElevenLabs text-to-speech functionality.</textarea>
+            <br>
+            <button onclick="testTTS()">Generate Speech</button>
+            <button onclick="stopAudio()" disabled id="stopBtn">Stop Audio</button>
+            <div id="ttsStatus" class="status" style="display: none;"></div>
+            <audio id="audioPlayer" controls style="display: none;"></audio>
+        </div>
+
+        <div class="test-section">
+            <h3>Voice Information</h3>
+            <button onclick="getVoiceInfo()">Get Voice Details</button>
+            <div id="voiceInfo" class="status" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ElevenLabs configuration from the original file
+        const ELABS_API_KEY = 'sk_e5b838fa4fcf209089dfb0d3f5a498e3c853aafdb40b713f';
+        const VOICE_ID = '21m00Tcm4TlvDq8ikWAM'; // Rachel - Valid ElevenLabs voice ID
+        
+        let currentAudio = null;
+
+        // Test API key validity
+        async function testApiKey() {
+            const statusDiv = document.getElementById('apiKeyStatus');
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Testing API key...';
+
+            try {
+                const response = await fetch('https://api.elevenlabs.io/v1/user', {
+                    method: 'GET',
+                    headers: {
+                        'xi-api-key': ELABS_API_KEY,
+                    }
+                });
+
+                if (response.ok) {
+                    const userData = await response.json();
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        <strong>✅ API Key Valid!</strong><br>
+                        User ID: ${userData.xi_user_id || 'N/A'}<br>
+                        Subscription: ${userData.subscription?.tier || 'N/A'}<br>
+                        Characters Used: ${userData.subscription?.character_count || 0}/${userData.subscription?.character_limit || 'Unlimited'}
+                    `;
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                console.error('API Key Test Error:', error);
+                statusDiv.className = 'status error';
+                let errorMessage = error.message;
+                
+                // Check for CORS issues
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    errorMessage += '<br><br><strong>Note:</strong> This might be a CORS (Cross-Origin Resource Sharing) issue. ElevenLabs API may not allow direct browser requests. Consider using a backend proxy.';
+                }
+                
+                statusDiv.innerHTML = `<strong>❌ API Key Test Failed:</strong><br>${errorMessage}`;
+            }
+        }
+
+        // Test text-to-speech functionality
+        async function testTTS() {
+            const text = document.getElementById('testText').value.trim();
+            const statusDiv = document.getElementById('ttsStatus');
+            const audioPlayer = document.getElementById('audioPlayer');
+            const stopBtn = document.getElementById('stopBtn');
+
+            if (!text) {
+                statusDiv.style.display = 'block';
+                statusDiv.className = 'status error';
+                statusDiv.textContent = 'Please enter some text to convert to speech.';
+                return;
+            }
+
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Generating speech...';
+
+            try {
+                const audioUrl = await getAudio(text);
+                
+                if (audioUrl) {
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = '✅ Speech generated successfully!';
+                    
+                    // Setup audio player
+                    audioPlayer.src = audioUrl;
+                    audioPlayer.style.display = 'block';
+                    stopBtn.disabled = false;
+                    
+                    // Create audio object for programmatic control
+                    currentAudio = new Audio(audioUrl);
+                    currentAudio.play();
+                    
+                    currentAudio.onended = () => {
+                        stopBtn.disabled = true;
+                    };
+                } else {
+                    throw new Error('Failed to generate audio URL');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `<strong>❌ TTS Test Failed:</strong><br>${error.message}`;
+            }
+        }
+
+        // ElevenLabs TTS function from the original code
+        async function getAudio(text) {
+            const url = `https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}`;
+            
+            const headers = {
+                'Content-Type': 'application/json',
+                'xi-api-key': ELABS_API_KEY,
+            };
+            
+            const body = JSON.stringify({
+                text: text,
+                model_id: "eleven_multilingual_v2", // Updated to use current model
+                voice_settings: {
+                    stability: 0.5,
+                    similarity_boost: 0.75
+                }
+            });
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: headers,
+                    body: body,
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('TTS API Error Response:', errorText);
+                    throw new Error(`HTTP ${response.status}: ${response.statusText} - ${errorText}`);
+                }
+
+                const audioBlob = await response.blob();
+                return URL.createObjectURL(audioBlob);
+
+            } catch (error) {
+                console.error('Failed to fetch voice:', error);
+                
+                // Check for CORS issues
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    throw new Error(`${error.message}\n\nNote: This might be a CORS issue. ElevenLabs API may not allow direct browser requests. Consider using a backend proxy.`);
+                }
+                
+                throw error;
+            }
+        }
+
+        // Get voice information
+        async function getVoiceInfo() {
+            const statusDiv = document.getElementById('voiceInfo');
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Fetching voice information...';
+
+            try {
+                const response = await fetch(`https://api.elevenlabs.io/v1/voices/${VOICE_ID}`, {
+                    method: 'GET',
+                    headers: {
+                        'xi-api-key': ELABS_API_KEY,
+                    }
+                });
+
+                if (response.ok) {
+                    const voiceData = await response.json();
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        <strong>🎤 Voice Information:</strong><br>
+                        Name: ${voiceData.name || 'N/A'}<br>
+                        Category: ${voiceData.category || 'N/A'}<br>
+                        Description: ${voiceData.description || 'N/A'}<br>
+                        Language: ${voiceData.labels?.language || 'N/A'}<br>
+                        Gender: ${voiceData.labels?.gender || 'N/A'}
+                    `;
+                } else {
+                    const errorText = await response.text();
+                    console.error('Voice Info API Error Response:', errorText);
+                    throw new Error(`HTTP ${response.status}: ${response.statusText} - ${errorText}`);
+                }
+            } catch (error) {
+                console.error('Voice Info Error:', error);
+                statusDiv.className = 'status error';
+                let errorMessage = error.message;
+                
+                // Check for CORS issues
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    errorMessage += '<br><br><strong>Note:</strong> This might be a CORS issue. ElevenLabs API may not allow direct browser requests. Consider using a backend proxy.';
+                }
+                
+                statusDiv.innerHTML = `<strong>❌ Voice Info Failed:</strong><br>${errorMessage}`;
+            }
+        }
+
+        // Stop audio playback
+        function stopAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+                document.getElementById('stopBtn').disabled = true;
+            }
+        }
+    </script>
+</body>
+</html>

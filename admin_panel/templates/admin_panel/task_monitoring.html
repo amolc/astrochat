@@ -1,0 +1,405 @@
+{% extends 'admin_panel/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Messages -->
+    {% if messages %}
+    <div class="row">
+        <div class="col-12">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">File Upload Task Monitoring</h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Statistics Cards -->
+                    <div class="row mb-4">
+                        <div class="col-lg-2 col-6">
+                            <div class="small-box bg-info">
+                                <div class="inner">
+                                    <h3>{{ stats.total_tasks }}</h3>
+                                    <p>Total Tasks</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-6">
+                            <div class="small-box bg-warning">
+                                <div class="inner">
+                                    <h3>{{ stats.pending_tasks }}</h3>
+                                    <p>Pending</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-6">
+                            <div class="small-box bg-primary">
+                                <div class="inner">
+                                    <h3>{{ stats.processing_tasks }}</h3>
+                                    <p>Processing</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-spinner"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-6">
+                            <div class="small-box bg-success">
+                                <div class="inner">
+                                    <h3>{{ stats.completed_tasks }}</h3>
+                                    <p>Completed</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-6">
+                            <div class="small-box bg-danger">
+                                <div class="inner">
+                                    <h3>{{ stats.failed_tasks }}</h3>
+                                    <p>Failed</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File Upload Section -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card card-primary">
+                                <div class="card-header">
+                                    <h3 class="card-title">Upload New File</h3>
+                                    <div class="card-tools">
+                                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <form method="post" enctype="multipart/form-data" id="fileUploadForm">
+                                        {% csrf_token %}
+                                        <div class="form-group">
+                                            <label for="upload_file">Select File:</label>
+                                            <div class="input-group">
+                                                <div class="custom-file">
+                                                    <input type="file" class="custom-file-input" id="upload_file" name="upload_file" accept=".txt,.json,.csv" required>
+                                                    <label class="custom-file-label" for="upload_file">Choose file...</label>
+                                                </div>
+                                            </div>
+                                            <small class="form-text text-muted">
+                                                Supported formats: TXT, JSON, CSV. Large files will be processed asynchronously.
+                                            </small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="processing_type">Processing Type:</label>
+                                            <select class="form-control" id="processing_type" name="processing_type" required>
+                                                <option value="text">Text File (Questions)</option>
+                                                <option value="json">JSON File (Structured Data)</option>
+                                                <option value="csv">CSV File (Tabular Data)</option>
+                                            </select>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-upload"></i> Upload & Process File
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Directory Processing Section -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card card-success">
+                                <div class="card-header">
+                                    <h3 class="card-title">Process Directory</h3>
+                                    <div class="card-tools">
+                                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <form method="post" id="directoryProcessingForm">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="processing_mode" value="directory">
+                                        <div class="form-group">
+                                            <label for="directory_path">Directory Path:</label>
+                                            <input type="text" class="form-control" id="directory_path" name="directory_path" 
+                                                   placeholder="/path/to/your/directory" required>
+                                            <small class="form-text text-muted">
+                                                Enter the absolute path to the directory containing files to process. 
+                                                Supported formats: TXT, JSON, CSV files will be automatically detected and processed.
+                                            </small>
+                                        </div>
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fas fa-folder-open"></i> Process Directory
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <form method="get" class="form-inline">
+                                <div class="form-group mr-2">
+                                    <label for="status" class="mr-2">Status:</label>
+                                    <select name="status" id="status" class="form-control">
+                                        <option value="">All Statuses</option>
+                                        <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Pending</option>
+                                        <option value="processing" {% if status_filter == 'processing' %}selected{% endif %}>Processing</option>
+                                        <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed</option>
+                                        <option value="failed" {% if status_filter == 'failed' %}selected{% endif %}>Failed</option>
+                                    </select>
+                                </div>
+                                <div class="form-group mr-2">
+                                    <label for="processing_type" class="mr-2">Processing Type:</label>
+                                    <select name="processing_type" id="processing_type" class="form-control">
+                                        <option value="">All Types</option>
+                                        {% for processing_type in processing_types %}
+                                        <option value="{{ processing_type }}" {% if processing_type_filter == processing_type %}selected{% endif %}>{{ processing_type|upper }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Filter</button>
+                                <a href="{% url 'admin_panel:task_monitoring' %}" class="btn btn-secondary ml-2">Clear</a>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Tasks Table -->
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Filename</th>
+                                    <th>Processing Type</th>
+                                    <th>Size</th>
+                                    <th>Status</th>
+                                    <th>Progress</th>
+                                    <th>User</th>
+                                    <th>Created</th>
+                                    <th>Started</th>
+                                    <th>Completed</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for task in tasks %}
+                                <tr>
+                                    <td>{{ task.id }}</td>
+                                    <td>
+                                        <div class="text-truncate" style="max-width: 200px;" title="{{ task.original_filename }}">
+                                            {{ task.original_filename }}
+                                        </div>
+                                    </td>
+                                    <td>{{ task.processing_type|upper }}</td>
+                                    <td>{{ task.file_size|filesizeformat }}</td>
+                                    <td>
+                                        {% if task.status == 'pending' %}
+                                            <span class="badge badge-warning">Pending</span>
+                                        {% elif task.status == 'processing' %}
+                                            <span class="badge badge-primary">Processing</span>
+                                        {% elif task.status == 'completed' %}
+                                            <span class="badge badge-success">Completed</span>
+                                        {% elif task.status == 'failed' %}
+                                            <span class="badge badge-danger">Failed</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if task.status == 'processing' %}
+                                            <div class="progress" style="height: 20px;">
+                                                <div class="progress-bar" role="progressbar" 
+                                                     style="width: {% if task.total_items > 0 %}{% widthratio task.processed_items task.total_items 100 %}%{% else %}0%{% endif %};"
+                                                     aria-valuenow="{% if task.total_items > 0 %}{% widthratio task.processed_items task.total_items 100 %}{% else %}0{% endif %}"
+                                                     aria-valuemin="0" aria-valuemax="100">
+                                                    {% if task.total_items > 0 %}{{ task.processed_items }}/{{ task.total_items }}{% else %}N/A{% endif %}
+                                                </div>
+                                            </div>
+                                        {% elif task.status == 'completed' %}
+                                            <span class="text-success">{{ task.processed_items }} items processed</span>
+                                        {% elif task.status == 'failed' %}
+                                            <span class="text-danger">Failed at {{ task.processed_items }}/{{ task.total_items }}</span>
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ task.uploaded_by.username|default:"System" }}</td>
+                                    <td>{{ task.created_at|date:"Y-m-d H:i" }}</td>
+                                    <td>{{ task.started_at|date:"Y-m-d H:i"|default:"-" }}</td>
+                                    <td>{{ task.completed_at|date:"Y-m-d H:i"|default:"-" }}</td>
+                                    <td>
+                                        {% if task.status == 'failed' %}
+                                            <button class="btn btn-sm btn-warning retry-task" data-task-id="{{ task.id }}">
+                                                <i class="fas fa-redo"></i>
+                                            </button>
+                                        {% endif %}
+                                        {% if task.error_message %}
+                                            <button class="btn btn-sm btn-info view-error" data-error="{{ task.error_message }}" data-filename="{{ task.original_filename }}">
+                                                <i class="fas fa-info-circle"></i>
+                                            </button>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="11" class="text-center">No tasks found</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Error Modal -->
+<div class="modal fade" id="errorModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Error Details</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h6 id="errorFilename"></h6>
+                <pre id="errorContent" style="background: #f8f9fa; padding: 15px; border-radius: 5px; max-height: 400px; overflow-y: auto;"></pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // File upload form handling
+    $('#upload_file').change(function() {
+        var fileName = $(this).val().split('\\').pop();
+        $(this).next('.custom-file-label').html(fileName);
+        
+        // Auto-detect processing type based on file extension
+        var extension = fileName.split('.').pop().toLowerCase();
+        if (extension === 'txt') {
+            $('#processing_type').val('text');
+        } else if (extension === 'json') {
+            $('#processing_type').val('json');
+        } else if (extension === 'csv') {
+            $('#processing_type').val('csv');
+        }
+    });
+
+    // Form validation
+    $('#fileUploadForm').submit(function(e) {
+        var fileInput = $('#upload_file')[0];
+        var file = fileInput.files[0];
+        
+        if (!file) {
+            e.preventDefault();
+            alert('Please select a file to upload.');
+            return false;
+        }
+        
+        // Check file size (limit to 50MB)
+        var maxSize = 50 * 1024 * 1024; // 50MB
+        if (file.size > maxSize) {
+            e.preventDefault();
+            alert('File size exceeds 50MB limit. Please choose a smaller file.');
+            return false;
+        }
+        
+        // Show loading state
+        var submitBtn = $(this).find('button[type="submit"]');
+        submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Uploading...');
+    });
+
+    // View error details
+    $('.view-error').click(function() {
+        var error = $(this).data('error');
+        var filename = $(this).data('filename');
+        $('#errorFilename').text('File: ' + filename);
+        $('#errorContent').text(error);
+        $('#errorModal').modal('show');
+    });
+
+    // Retry failed task
+    $('.retry-task').click(function() {
+        var taskId = $(this).data('task-id');
+        var button = $(this);
+        
+        if (confirm('Are you sure you want to retry this task?')) {
+            button.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+            
+            $.ajax({
+                url: '/admin/question-bank/task/' + taskId + '/retry/',
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                success: function(response) {
+                    if (response.success) {
+                        alert('Task retry initiated successfully');
+                        location.reload();
+                    } else {
+                        alert('Error: ' + response.error);
+                        button.prop('disabled', false).html('<i class="fas fa-redo"></i>');
+                    }
+                },
+                error: function() {
+                    alert('Failed to retry task');
+                    button.prop('disabled', false).html('<i class="fas fa-redo"></i>');
+                }
+            });
+        }
+    });
+
+    // Auto-refresh every 30 seconds for active tasks
+    function hasActiveTasks() {
+        return $('.badge-primary').length > 0 || $('.badge-warning').length > 0;
+    }
+
+    if (hasActiveTasks()) {
+        setTimeout(function() {
+            location.reload();
+        }, 30000); // 30 seconds
+    }
+});
+</script>
+{% endblock %}

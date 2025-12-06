@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Demo - Geolocation Integration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .demo-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .intro-text {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #2196f3;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .country-info {
+            background: #f3e5f5;
+            padding: 10px;
+            border-radius: 3px;
+            margin: 10px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .country-flag {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌍 Translation Demo - Geolocation Integration</h1>
+    <p>This demonstrates how the geolocation system automatically translates the intro text based on the user's location.</p>
+    
+    <div class="demo-box">
+        <h2>Current Intro Text (Based on Geolocation)</h2>
+        <div id="intro-display" class="intro-text">
+            <p class="introtxt">Loading...</p>
+        </div>
+        <div id="country-info" class="country-info">
+            <strong>Detected Location:</strong> <span id="country-code">Detecting...</span>
+        </div>
+    </div>
+    
+    <div class="demo-box">
+        <h2>Test Different Countries</h2>
+        <p>Click to simulate different geolocation results:</p>
+        <button onclick="simulateCountry('US')">🇺🇸 United States</button>
+        <button onclick="simulateCountry('DE')">🇩🇪 Germany</button>
+        <button onclick="simulateCountry('GB')">🇬🇧 United Kingdom</button>
+        <button onclick="simulateCountry('SG')">🇸🇬 Singapore</button>
+        <button onclick="simulateCountry('PH')">🇵🇭 Philippines</button>
+        <button onclick="simulateCountry('IN')">🇮🇳 India</button>
+        <button onclick="simulateCountry('UNKNOWN')">❓ Unknown Country</button>
+    </div>
+    
+    <div class="demo-box">
+        <h2>Available Translations</h2>
+        <div id="translations-list"></div>
+    </div>
+    
+    <div class="demo-box">
+        <h2>How It Works</h2>
+        <ol>
+            <li><strong>Geolocation Detection:</strong> System tries browser geolocation first, falls back to IP-based geolocation</li>
+            <li><strong>Country Mapping:</strong> Special handling for SG/PH → GB, others use detected country</li>
+            <li><strong>Language Selection:</strong> DE countries get German, others get English</li>
+            <li><strong>Translation Applied:</strong> Intro text is updated based on country code</li>
+        </ol>
+    </div>
+
+    <script>
+        // Translation mapping from geo.js
+        const introtext = {
+            US: "Hi I'm Ada, your artificial health advisor. Ask me anything and I'll try to help you!",
+            EN: "Hi I'm Ada, your artificial health advisor. Ask me anything and I'll try to help you!",
+            GB: "Hi I'm Ada, your artificial health advisor. Ask me anything and I'll try to help you!",
+            IN: "Hi I'm Ada, your artificial health advisor. Ask me anything and I'll try to help you!",
+            DE: "Hallo, ich bin Ada, deine künstliche Gesundheitsberaterin. Frag mich alles und ich werde versuchen, dir zu helfen!",
+            SG: "Hi I'm Ada, your artificial health advisor. Ask me anything and I'll try to help you!"
+        };
+        
+        // Country flags mapping
+        const countryFlags = {
+            US: '🇺🇸', DE: '🇩🇪', GB: '🇬🇧', SG: '🇸🇬', PH: '🇵🇭', IN: '🇮🇳', UNKNOWN: '❓'
+        };
+        
+        // Country names mapping
+        const countryNames = {
+            US: 'United States',
+            DE: 'Germany', 
+            GB: 'United Kingdom',
+            SG: 'Singapore',
+            PH: 'Philippines',
+            IN: 'India',
+            UNKNOWN: 'Unknown Country'
+        };
+        
+        function runTranslation(countryCode) {
+            console.log('runTranslation called with:', countryCode);
+            const introText = introtext[countryCode] || introtext['GB'];
+            document.querySelector('p.introtxt').textContent = introText;
+            
+            // Update country info
+            const flag = countryFlags[countryCode] || countryFlags['UNKNOWN'];
+            const name = countryNames[countryCode] || countryNames['UNKNOWN'];
+            document.getElementById('country-code').innerHTML = `${flag} ${countryCode} (${name})`;
+        }
+        
+        function simulateCountry(countryCode) {
+            // Simulate the geolocation result
+            let finalCountryCode = countryCode;
+            
+            // Apply the same logic as in geo.js
+            if (["SG", "PH"].includes(countryCode)) {
+                finalCountryCode = 'GB';
+            }
+            
+            console.log(`Simulating country: ${countryCode} → ${finalCountryCode}`);
+            runTranslation(finalCountryCode);
+        }
+        
+        function displayAvailableTranslations() {
+            const translationsDiv = document.getElementById('translations-list');
+            let html = '<table style="width: 100%; border-collapse: collapse;">';
+            html += '<tr style="background: #f8f9fa;"><th style="padding: 10px; border: 1px solid #dee2e6;">Country</th><th style="padding: 10px; border: 1px solid #dee2e6;">Intro Text</th></tr>';
+            
+            for (const [code, text] of Object.entries(introtext)) {
+                const flag = countryFlags[code] || '';
+                html += `<tr>
+                    <td style="padding: 10px; border: 1px solid #dee2e6; font-weight: bold;">${flag} ${code}</td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">${text}</td>
+                </tr>`;
+            }
+            
+            html += '</table>';
+            translationsDiv.innerHTML = html;
+        }
+        
+        // Initialize the demo
+        document.addEventListener('DOMContentLoaded', function() {
+            displayAvailableTranslations();
+            
+            // Simulate a default country on load
+            simulateCountry('DE');
+        });
+    </script>
+</body>
+</html>

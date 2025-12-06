@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Animations Loader Test - ADA Frontend</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .test-section h2 {
+            color: #333;
+            margin-top: 0;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .test-controls {
+            margin: 15px 0;
+        }
+        .test-controls button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background-color: #1e7e34;
+        }
+        .btn-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        .btn-warning:hover {
+            background-color: #e0a800;
+        }
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #007bff;
+            transition: width 0.3s ease;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            line-height: 20px;
+        }
+        .progress-fill.ai {
+            background-color: #28a745;
+        }
+        .progress-fill.ar {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .animation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .animation-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .animation-item.loading {
+            border-color: #007bff;
+            background-color: #e3f2fd;
+        }
+        .animation-item.loaded {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        .animation-item.error {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+        .animation-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .animation-status {
+            font-size: 12px;
+            color: #666;
+        }
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #007bff;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .log-container {
+            max-height: 200px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        .log-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .log-error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .log-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        .log-warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        /* Animation Player Styles */
+        .animation-player {
+            background: #000;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .animation-canvas {
+            background: #111;
+            border: 2px solid #333;
+            border-radius: 8px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .player-controls {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .frame-info {
+            color: #fff;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .speed-control {
+            margin: 10px 0;
+            color: #fff;
+        }
+        .speed-control input {
+            margin: 0 10px;
+        }
+        .animation-selector {
+            margin: 10px 0;
+        }
+        .animation-selector select {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        .btn-play {
+            background-color: #17a2b8;
+            color: white;
+        }
+        .btn-play:hover {
+            background-color: #138496;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎬 All Animations Loader Test</h1>
+        <p>This page tests loading all AI and AR animations with comprehensive progress tracking.</p>
+
+        <!-- Animation Player Section -->
+        <div class="test-section">
+            <h2>🎮 Animation Player</h2>
+            <div class="animation-player">
+                <div class="animation-selector">
+                    <select id="animation-selector">
+                        <option value="">Select Animation to Play</option>
+                        <option value="ai-intro">AI Intro Animation</option>
+                        <option value="ai-idle">AI Idle Animation</option>
+                        <option value="ar-intro">AR Intro Animation</option>
+                        <option value="ar-idle">AR Idle Animation</option>
+                        <option value="ar-gift">AR Gift Animation</option>
+                        <option value="ar-blower">AR Blower Animation</option>
+                        <option value="ar-nail-polish">AR Nail Polish Animation</option>
+                        <option value="ar-mirror">AR Mirror Animation</option>
+                    </select>
+                </div>
+                
+                <canvas id="animation-canvas" class="animation-canvas" width="400" height="300"></canvas>
+                
+                <div class="frame-info">
+                    <span id="current-frame">0</span> / <span id="total-frames">0</span> frames
+                </div>
+                
+                <div class="speed-control">
+                    <label for="speed-slider">Speed:</label>
+                    <input type="range" id="speed-slider" min="1" max="10" value="5">
+                    <span id="speed-value">5</span>x
+                </div>
+                
+                <div class="player-controls">
+                    <button class="btn-play" onclick="playAnimation()">▶️ Play</button>
+                    <button class="btn-warning" onclick="pauseAnimation()">⏸️ Pause</button>
+                    <button class="btn-danger" onclick="stopAnimation()">⏹️ Stop</button>
+                    <button class="btn-primary" onclick="previousFrame()">⏮️ Previous</button>
+                    <button class="btn-primary" onclick="nextFrame()">⏭️ Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Animations Section -->
+        <div class="test-section">
+            <h2>🤖 AI Animations</h2>
+            <div class="test-controls">
+                <button class="btn-primary" onclick="loadAllAiAnimations()">Load All AI Animations</button>
+                <button class="btn-success" onclick="testAiIntroOnly()">Test AI Intro Only</button>
+                <button class="btn-warning" onclick="testAiIdleOnly()">Test AI Idle Only</button>
+                <button class="btn-danger" onclick="clearAiResults()">Clear Results</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="ai-progress-percent">0%</div>
+                    <div class="stat-label">AI Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="ai-loaded-count">0</div>
+                    <div class="stat-label">Images Loaded</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="ai-audio-loaded">0</div>
+                    <div class="stat-label">Audio Loaded</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="ai-total-expected">0</div>
+                    <div class="stat-label">Total Expected</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill ai" id="ai-progress-bar" style="width: 0%">0%</div>
+            </div>
+
+            <div class="animation-grid" id="ai-animation-grid">
+                <div class="animation-item" id="ai-intro-item">
+                    <div class="animation-name">AI Intro</div>
+                    <div class="animation-status">Ready</div>
+                </div>
+                <div class="animation-item" id="ai-idle-item">
+                    <div class="animation-name">AI Idle</div>
+                    <div class="animation-status">Ready</div>
+                </div>
+            </div>
+
+            <div class="log-container" id="ai-log-container"></div>
+        </div>
+
+        <!-- AR Animations Section -->
+        <div class="test-section">
+            <h2>🐻 AR Animations</h2>
+            <div class="test-controls">
+                <button class="btn-primary" onclick="loadAllArAnimations()">Load All AR Animations</button>
+                <button class="btn-success" onclick="testArIntroOnly()">Test AR Intro Only</button>
+                <button class="btn-warning" onclick="testArIdleOnly()">Test AR Idle Only</button>
+                <button class="btn-danger" onclick="clearArResults()">Clear Results</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="ar-progress-percent">0%</div>
+                    <div class="stat-label">AR Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="ar-loaded-count">0</div>
+                    <div class="stat-label">Images Loaded</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="ar-audio-loaded">0</div>
+                    <div class="stat-label">Audio Loaded</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="ar-total-expected">0</div>
+                    <div class="stat-label">Total Expected</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill ar" id="ar-progress-bar" style="width: 0%">0%</div>
+            </div>
+
+            <div class="animation-grid" id="ar-animation-grid">
+                <div class="animation-item" id="ar-intro-item">
+                    <div class="animation-name">AR Intro</div>
+                    <div class="animation-status">Ready</div>
+                </div>
+                <div class="animation-item" id="ar-idle-item">
+                    <div class="animation-name">AR Idle</div>
+                    <div class="animation-status">Ready</div>
+                </div>
+                <div class="animation-item" id="ar-gift-item">
+                    <div class="animation-name">AR Gift</div>
+                    <div class="animation-status">Ready</div>
+                </div>
+                <div class="animation-item" id="ar-blower-item">
+                    <div class="animation-name">AR Blower</div>
+                    <div class="animation-status">Ready</div>
+                </div>
+                <div class="animation-item" id="ar-nail-polish-item">
+                    <div class="animation-name">AR Nail Polish</div>
+                    <div class="animation-status">Ready</div>
+                </div>
+                <div class="animation-item" id="ar-mirror-item">
+                    <div class="animation-name">AR Mirror</div>
+                    <div class="animation-status">Ready</div>
+                </div>
+            </div>
+
+            <div class="log-container" id="ar-log-container"></div>
+        </div>
+
+        <!-- Combined Test Section -->
+        <div class="test-section">
+            <h2>🚀 Combined Test</h2>
+            <div class="test-controls">
+                <button class="btn-primary" onclick="loadAllAnimations()">Load All Animations (AI + AR)</button>
+                <button class="btn-success" onclick="runSequentialTest()">Run Sequential Test</button>
+                <button class="btn-warning" onclick="runParallelTest()">Run Parallel Test</button>
+                <button class="btn-danger" onclick="clearAllResults()">Clear All Results</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="combined-progress-percent">0%</div>
+                    <div class="stat-label">Combined Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="combined-loaded-count">0</div>
+                    <div class="stat-label">Total Loaded</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="combined-total-expected">0</div>
+                    <div class="stat-label">Total Expected</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="test-duration">0ms</div>
+                    <div class="stat-label">Test Duration</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="combined-progress-bar" style="width: 0%">0%</div>
+            </div>
+
+            <div class="log-container" id="combined-log-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global test state
+        let testState = {
+            ai: { loading: false, loaded: 0, total: 0, startTime: null },
+            ar: { loading: false, loaded: 0, total: 0, startTime: null },
+            combined: { startTime: null }
+        };
+
+        // Animation player state
+        let animationPlayer = {
+            currentAnimation: null,
+            currentFrame: 0,
+            totalFrames: 0,
+            isPlaying: false,
+            animationInterval: null,
+            speed: 5,
+            images: []
+        };
+
+        // Canvas setup
+        const canvas = document.getElementById('animation-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Speed slider
+        const speedSlider = document.getElementById('speed-slider');
+        const speedValue = document.getElementById('speed-value');
+        speedSlider.addEventListener('input', function() {
+            animationPlayer.speed = parseInt(this.value);
+            speedValue.textContent = this.value;
+        });
+
+        // Animation selector
+        const animationSelector = document.getElementById('animation-selector');
+        animationSelector.addEventListener('change', function() {
+            stopAnimation();
+            selectAnimation(this.value);
+        });
+
+        // Animation Player Functions
+        function selectAnimation(animationType) {
+            if (!animationType) {
+                animationPlayer.images = [];
+                animationPlayer.totalFrames = 0;
+                animationPlayer.currentFrame = 0;
+                updateFrameDisplay();
+                return;
+            }
+
+            switch (animationType) {
+                case 'ai-intro':
+                    animationPlayer.images = window.images;
+                    animationPlayer.totalFrames = AI_INTRO_FRAMES;
+                    break;
+                case 'ai-idle':
+                    animationPlayer.images = window.idleImages;
+                    animationPlayer.totalFrames = AI_IDLE_FRAMES;
+                    break;
+                case 'ar-intro':
+                    animationPlayer.images = window.arIntroImages;
+                    animationPlayer.totalFrames = AR_INTRO_FRAMES;
+                    break;
+                case 'ar-idle':
+                    animationPlayer.images = window.arIdleImages;
+                    animationPlayer.totalFrames = AR_IDLE_FRAMES;
+                    break;
+                case 'ar-gift':
+                    animationPlayer.images = window.arGiftImages;
+                    animationPlayer.totalFrames = AR_GIFT_FRAMES;
+                    break;
+                case 'ar-blower':
+                    animationPlayer.images = window.arBlowerImages;
+                    animationPlayer.totalFrames = AR_BLOWER_FRAMES;
+                    break;
+                case 'ar-nail-polish':
+                    animationPlayer.images = window.arNailPolishImages;
+                    animationPlayer.totalFrames = AR_NAIL_POLISH_FRAMES;
+                    break;
+                case 'ar-mirror':
+                    animationPlayer.images = window.arMirrorImages;
+                    animationPlayer.totalFrames = AR_MIRROR_FRAMES;
+                    break;
+            }
+
+            animationPlayer.currentAnimation = animationType;
+            animationPlayer.currentFrame = 0;
+            updateFrameDisplay();
+            displayFrame(0);
+        }
+
+        function displayFrame(frameIndex) {
+            if (!animationPlayer.images || animationPlayer.images.length === 0) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#333';
+                ctx.font = '16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('No images loaded', canvas.width / 2, canvas.height / 2);
+                return;
+            }
+
+            if (frameIndex >= 0 && frameIndex < animationPlayer.images.length) {
+                const img = animationPlayer.images[frameIndex];
+                if (img && img.complete) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Scale image to fit canvas while maintaining aspect ratio
+                    const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
+                    const scaledWidth = img.width * scale;
+                    const scaledHeight = img.height * scale;
+                    const x = (canvas.width - scaledWidth) / 2;
+                    const y = (canvas.height - scaledHeight) / 2;
+                    
+                    ctx.drawImage(img, x, y, scaledWidth, scaledHeight);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillStyle = '#333';
+                    ctx.font = '14px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`Frame ${frameIndex + 1} not loaded`, canvas.width / 2, canvas.height / 2);
+                }
+            }
+        }
+
+        function updateFrameDisplay() {
+            document.getElementById('current-frame').textContent = animationPlayer.currentFrame + 1;
+            document.getElementById('total-frames').textContent = animationPlayer.totalFrames;
+        }
+
+        function playAnimation() {
+            if (!animationPlayer.images || animationPlayer.images.length === 0) {
+                logMessage('combined-log-container', 'No animation selected or images not loaded', 'warning');
+                return;
+            }
+
+            if (animationPlayer.isPlaying) return;
+
+            animationPlayer.isPlaying = true;
+            const frameDelay = 1000 / (10 * animationPlayer.speed); // 10 FPS base speed
+
+            animationPlayer.animationInterval = setInterval(() => {
+                if (animationPlayer.currentFrame < animationPlayer.totalFrames - 1) {
+                    animationPlayer.currentFrame++;
+                } else {
+                    animationPlayer.currentFrame = 0; // Loop back to start
+                }
+                
+                displayFrame(animationPlayer.currentFrame);
+                updateFrameDisplay();
+            }, frameDelay);
+
+            logMessage('combined-log-container', `Playing ${animationPlayer.currentAnimation} animation at ${animationPlayer.speed}x speed`, 'info');
+        }
+
+        function pauseAnimation() {
+            if (!animationPlayer.isPlaying) return;
+            
+            animationPlayer.isPlaying = false;
+            if (animationPlayer.animationInterval) {
+                clearInterval(animationPlayer.animationInterval);
+                animationPlayer.animationInterval = null;
+            }
+            
+            logMessage('combined-log-container', 'Animation paused', 'info');
+        }
+
+        function stopAnimation() {
+            pauseAnimation();
+            animationPlayer.currentFrame = 0;
+            displayFrame(0);
+            updateFrameDisplay();
+            
+            logMessage('combined-log-container', 'Animation stopped and reset to frame 0', 'info');
+        }
+
+        function previousFrame() {
+            if (!animationPlayer.images || animationPlayer.images.length === 0) return;
+            
+            pauseAnimation();
+            if (animationPlayer.currentFrame > 0) {
+                animationPlayer.currentFrame--;
+            } else {
+                animationPlayer.currentFrame = animationPlayer.totalFrames - 1; // Go to last frame
+            }
+            
+            displayFrame(animationPlayer.currentFrame);
+            updateFrameDisplay();
+        }
+
+        function nextFrame() {
+            if (!animationPlayer.images || animationPlayer.images.length === 0) return;
+            
+            pauseAnimation();
+            if (animationPlayer.currentFrame < animationPlayer.totalFrames - 1) {
+                animationPlayer.currentFrame++;
+            } else {
+                animationPlayer.currentFrame = 0; // Go to first frame
+            }
+            
+            displayFrame(animationPlayer.currentFrame);
+            updateFrameDisplay();
+        }
+
+        // Mock the main.js environment
+        window.TEST_MODE = true;
+        window.localLanguage = 'EN';
+        
+        // Animation frame constants
+        const AI_INTRO_FRAMES = 180;
+        const AI_IDLE_FRAMES = 210;
+        const AR_INTRO_FRAMES = 280;
+        const AR_IDLE_FRAMES = 261;
+        const AR_GIFT_FRAMES = 191;
+        const AR_BLOWER_FRAMES = 261;
+        const AR_NAIL_POLISH_FRAMES = 387;
+        const AR_MIRROR_FRAMES = 361;
+
+        // Image arrays
+        window.images = [];
+        window.idleImages = [];
+        window.arIntroImages = [];
+        window.arIdleImages = [];
+        window.arGiftImages = [];
+        window.arBlowerImages = [];
+        window.arNailPolishImages = [];
+        window.arMirrorImages = [];
+
+        // Audio elements
+        window.aiVO = { src: 'assets/Media/VO/Intro Ai VO.mp3', oncanplaythrough: null, onerror: null };
+        window.aiMusic = { src: 'assets/Media/Music.mp3', oncanplaythrough: null, onerror: null };
+        window.aiMusic2 = { src: 'assets/Media/Music2.mp3', oncanplaythrough: null, onerror: null };
+        window.dummySound = { src: 'assets/Media/Dummy.mp3', oncanplaythrough: null, onerror: null };
+        
+        window.arIntro = { src: 'assets/Media/ARVO/ARIntro VO.mp3', oncanplaythrough: null, onerror: null };
+        window.arGift = { src: 'assets/Media/ARVO/Gift VO.mp3', oncanplaythrough: null, onerror: null };
+        window.arBlower = { src: 'assets/Media/ARVO/Blower VO.mp3', oncanplaythrough: null, onerror: null };
+        window.arNailPolish = { src: 'assets/Media/ARVO/Nail Polish VO.mp3', oncanplaythrough: null, onerror: null };
+        window.arMirror = { src: 'assets/Media/ARVO/Mirror VO.mp3', oncanplaythrough: null, onerror: null };
+
+        // Loading counters
+        window.ailoadedImages = 0;
+        window.arloadedImages = 0;
+        window.loadedAudio = 0;
+        window.arloadedAudio = 0;
+
+        // Logging functions
+        function logMessage(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry log-${type}`;
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            container.appendChild(logEntry);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function updateAnimationStatus(itemId, status, message) {
+            const item = document.getElementById(itemId);
+            item.className = `animation-item ${status}`;
+            const statusElement = item.querySelector('.animation-status');
+            statusElement.textContent = message;
+        }
+
+        function updateProgress(section, loaded, total, audioLoaded = 0, audioTotal = 0) {
+            const totalLoaded = loaded + audioLoaded;
+            const totalExpected = total + audioTotal;
+            const progress = Math.floor((totalLoaded / totalExpected) * 100);
+            
+            document.getElementById(`${section}-progress-bar`).style.width = `${progress}%`;
+            document.getElementById(`${section}-progress-bar`).textContent = `${progress}%`;
+            document.getElementById(`${section}-progress-percent`).textContent = `${progress}%`;
+            document.getElementById(`${section}-loaded-count`).textContent = loaded;
+            document.getElementById(`${section}-audio-loaded`).textContent = audioLoaded;
+            document.getElementById(`${section}-total-expected`).textContent = totalExpected;
+            
+            return progress;
+        }
+
+        // Preloading functions
+        function preloadImages(frames, pathTemplate, targetArray, animationName, onProgress) {
+            return new Promise((resolve, reject) => {
+                let loaded = 0;
+                const startIndex = targetArray.length;
+                
+                for (let i = startIndex; i < startIndex + frames; i++) {
+                    const img = new Image();
+                    const frameNumber = i.toString().padStart(5, '0');
+                    const imagePath = pathTemplate.replace('{frame}', frameNumber);
+                    
+                    img.src = imagePath;
+                    targetArray.push(img);
+                    
+                    img.onload = () => {
+                        loaded++;
+                        onProgress(loaded);
+                        if (loaded >= frames) {
+                            resolve();
+                        }
+                    };
+                    
+                    img.onerror = () => {
+                        console.error(`Failed to load ${animationName} frame: ${imagePath}`);
+                        loaded++;
+                        onProgress(loaded);
+                        if (loaded >= frames) {
+                            resolve();
+                        }
+                    };
+                }
+            });
+        }
+
+        function preloadAudio(audioElements, onProgress) {
+            return new Promise((resolve) => {
+                let loaded = 0;
+                const total = audioElements.length;
+                
+                if (window.TEST_MODE) {
+                    onProgress(total);
+                    resolve();
+                    return;
+                }
+                
+                audioElements.forEach((audio, index) => {
+                    if (audio.oncanplaythrough) {
+                        audio.oncanplaythrough = () => {
+                            loaded++;
+                            onProgress(loaded);
+                            if (loaded >= total) {
+                                resolve();
+                            }
+                        };
+                    } else {
+                        loaded++;
+                        onProgress(loaded);
+                        if (loaded >= total) {
+                            resolve();
+                        }
+                    }
+                });
+            });
+        }
+
+        // AI Animation Tests
+        async function loadAllAiAnimations() {
+            logMessage('ai-log-container', 'Starting AI animations load test...', 'info');
+            testState.ai.loading = true;
+            testState.ai.startTime = performance.now();
+            
+            updateAnimationStatus('ai-intro-item', 'loading', 'Loading...');
+            updateAnimationStatus('ai-idle-item', 'loading', 'Loading...');
+            
+            try {
+                // Load AI Intro images
+                await preloadImages(AI_INTRO_FRAMES, 'assets/Media/AiIntro/Intro Animation V2_{frame}.webp', window.images, 'AI Intro', (loaded) => {
+                    window.ailoadedImages = loaded;
+                    updateProgress('ai', window.ailoadedImages, AI_INTRO_FRAMES + AI_IDLE_FRAMES);
+                    logMessage('ai-log-container', `AI Intro: ${loaded}/${AI_INTRO_FRAMES} frames loaded`, 'info');
+                });
+                
+                updateAnimationStatus('ai-intro-item', 'loaded', '✅ Loaded');
+                
+                // Load AI Idle images
+                await preloadImages(AI_IDLE_FRAMES, 'assets/Media/AiIdle/Idle Animation V2 {frame}.webp', window.idleImages, 'AI Idle', (loaded) => {
+                    window.ailoadedImages = AI_INTRO_FRAMES + loaded;
+                    updateProgress('ai', window.ailoadedImages, AI_INTRO_FRAMES + AI_IDLE_FRAMES);
+                    logMessage('ai-log-container', `AI Idle: ${loaded}/${AI_IDLE_FRAMES} frames loaded`, 'info');
+                });
+                
+                updateAnimationStatus('ai-idle-item', 'loaded', '✅ Loaded');
+                
+                // Load AI Audio
+                const aiAudioElements = [window.aiVO, window.aiMusic, window.aiMusic2, window.dummySound];
+                await preloadAudio(aiAudioElements, (loaded) => {
+                    window.loadedAudio = loaded;
+                    updateProgress('ai', window.ailoadedImages, AI_INTRO_FRAMES + AI_IDLE_FRAMES, window.loadedAudio, 4);
+                    logMessage('ai-log-container', `AI Audio: ${loaded}/${aiAudioElements.length} files loaded`, 'info');
+                });
+                
+                logMessage('ai-log-container', 'All AI animations loaded successfully!', 'success');
+                
+            } catch (error) {
+                logMessage('ai-log-container', `Error loading AI animations: ${error.message}`, 'error');
+                updateAnimationStatus('ai-intro-item', 'error', '❌ Error');
+                updateAnimationStatus('ai-idle-item', 'error', '❌ Error');
+            }
+            
+            testState.ai.loading = false;
+        }
+
+        async function testAiIntroOnly() {
+            logMessage('ai-log-container', 'Testing AI Intro animation only...', 'info');
+            window.ailoadedImages = 0;
+            window.loadedAudio = 0;
+            
+            updateAnimationStatus('ai-intro-item', 'loading', 'Loading...');
+            updateAnimationStatus('ai-idle-item', '', 'Not tested');
+            
+            await preloadImages(AI_INTRO_FRAMES, 'assets/Media/AiIntro/Intro Animation V2_{frame}.webp', window.images, 'AI Intro', (loaded) => {
+                window.ailoadedImages = loaded;
+                updateProgress('ai', window.ailoadedImages, AI_INTRO_FRAMES);
+                logMessage('ai-log-container', `AI Intro: ${loaded}/${AI_INTRO_FRAMES} frames loaded`, 'info');
+            });
+            
+            updateAnimationStatus('ai-intro-item', 'loaded', '✅ Loaded');
+            logMessage('ai-log-container', 'AI Intro animation loaded successfully!', 'success');
+        }
+
+        async function testAiIdleOnly() {
+            logMessage('ai-log-container', 'Testing AI Idle animation only...', 'info');
+            window.ailoadedImages = 0;
+            window.loadedAudio = 0;
+            
+            updateAnimationStatus('ai-intro-item', '', 'Not tested');
+            updateAnimationStatus('ai-idle-item', 'loading', 'Loading...');
+            
+            await preloadImages(AI_IDLE_FRAMES, 'assets/Media/AiIdle/Idle Animation V2 {frame}.webp', window.idleImages, 'AI Idle', (loaded) => {
+                window.ailoadedImages = loaded;
+                updateProgress('ai', window.ailoadedImages, AI_IDLE_FRAMES);
+                logMessage('ai-log-container', `AI Idle: ${loaded}/${AI_IDLE_FRAMES} frames loaded`, 'info');
+            });
+            
+            updateAnimationStatus('ai-idle-item', 'loaded', '✅ Loaded');
+            logMessage('ai-log-container', 'AI Idle animation loaded successfully!', 'success');
+        }
+
+        // AR Animation Tests
+        async function loadAllArAnimations() {
+            logMessage('ar-log-container', 'Starting AR animations load test...', 'info');
+            testState.ar.loading = true;
+            testState.ar.startTime = performance.now();
+            
+            const arItems = ['ar-intro-item', 'ar-idle-item', 'ar-gift-item', 'ar-blower-item', 'ar-nail-polish-item', 'ar-mirror-item'];
+            arItems.forEach(item => updateAnimationStatus(item, 'loading', 'Loading...'));
+            
+            try {
+                // Load all AR animations sequentially
+                const animations = [
+                    { frames: AR_INTRO_FRAMES, path: 'assets/Media/EN/ARIntro/ARHair_Intro_{frame}.webp', array: window.arIntroImages, name: 'AR Intro', itemId: 'ar-intro-item' },
+                    { frames: AR_IDLE_FRAMES, path: 'assets/Media/EN/ARIdle/ARBear_Idle_{frame}.webp', array: window.arIdleImages, name: 'AR Idle', itemId: 'ar-idle-item' },
+                    { frames: AR_GIFT_FRAMES, path: 'assets/Media/EN/ARGift/ARBear_Gift_{frame}.webp', array: window.arGiftImages, name: 'AR Gift', itemId: 'ar-gift-item' },
+                    { frames: AR_BLOWER_FRAMES, path: 'assets/Media/EN/ARBlower/ARBear_Blower_{frame}.webp', array: window.arBlowerImages, name: 'AR Blower', itemId: 'ar-blower-item' },
+                    { frames: AR_NAIL_POLISH_FRAMES, path: 'assets/Media/EN/ARNailPolish/ARBear_Nail Polish_{frame}.webp', array: window.arNailPolishImages, name: 'AR Nail Polish', itemId: 'ar-nail-polish-item' },
+                    { frames: AR_MIRROR_FRAMES, path: 'assets/Media/EN/ARMirror/ARHair_Mirror_{frame}.webp', array: window.arMirrorImages, name: 'AR Mirror', itemId: 'ar-mirror-item' }
+                ];
+                
+                let totalArFrames = AR_INTRO_FRAMES + AR_IDLE_FRAMES + AR_GIFT_FRAMES + AR_BLOWER_FRAMES + AR_NAIL_POLISH_FRAMES + AR_MIRROR_FRAMES;
+                let loadedFrames = 0;
+                
+                for (const anim of animations) {
+                    await preloadImages(anim.frames, anim.path, anim.array, anim.name, (loaded) => {
+                        loadedFrames += loaded;
+                        window.arloadedImages = loadedFrames;
+                        updateProgress('ar', window.arloadedImages, totalArFrames);
+                        logMessage('ar-log-container', `${anim.name}: ${loaded}/${anim.frames} frames loaded`, 'info');
+                    });
+                    updateAnimationStatus(anim.itemId, 'loaded', '✅ Loaded');
+                }
+                
+                // Load AR Audio
+                const arAudioElements = [window.arIntro, window.arGift, window.arBlower, window.arNailPolish, window.arMirror];
+                await preloadAudio(arAudioElements, (loaded) => {
+                    window.arloadedAudio = loaded;
+                    updateProgress('ar', window.arloadedImages, totalArFrames, window.arloadedAudio, 5);
+                    logMessage('ar-log-container', `AR Audio: ${loaded}/${arAudioElements.length} files loaded`, 'info');
+                });
+                
+                logMessage('ar-log-container', 'All AR animations loaded successfully!', 'success');
+                
+            } catch (error) {
+                logMessage('ar-log-container', `Error loading AR animations: ${error.message}`, 'error');
+                arItems.forEach(item => updateAnimationStatus(item, 'error', '❌ Error'));
+            }
+            
+            testState.ar.loading = false;
+        }
+
+        async function testArIntroOnly() {
+            logMessage('ar-log-container', 'Testing AR Intro animation only...', 'info');
+            window.arloadedImages = 0;
+            window.arloadedAudio = 0;
+            
+            updateAnimationStatus('ar-intro-item', 'loading', 'Loading...');
+            
+            await preloadImages(AR_INTRO_FRAMES, 'assets/Media/EN/ARIntro/ARHair_Intro_{frame}.webp', window.arIntroImages, 'AR Intro', (loaded) => {
+                window.arloadedImages = loaded;
+                updateProgress('ar', window.arloadedImages, AR_INTRO_FRAMES);
+                logMessage('ar-log-container', `AR Intro: ${loaded}/${AR_INTRO_FRAMES} frames loaded`, 'info');
+            });
+            
+            updateAnimationStatus('ar-intro-item', 'loaded', '✅ Loaded');
+            logMessage('ar-log-container', 'AR Intro animation loaded successfully!', 'success');
+        }
+
+        async function testArIdleOnly() {
+            logMessage('ar-log-container', 'Testing AR Idle animation only...', 'info');
+            window.arloadedImages = 0;
+            window.arloadedAudio = 0;
+            
+            updateAnimationStatus('ar-idle-item', 'loading', 'Loading...');
+            
+            await preloadImages(AR_IDLE_FRAMES, 'assets/Media/EN/ARIdle/ARBear_Idle_{frame}.webp', window.arIdleImages, 'AR Idle', (loaded) => {
+                window.arloadedImages = loaded;
+                updateProgress('ar', window.arloadedImages, AR_IDLE_FRAMES);
+                logMessage('ar-log-container', `AR Idle: ${loaded}/${AR_IDLE_FRAMES} frames loaded`, 'info');
+            });
+            
+            updateAnimationStatus('ar-idle-item', 'loaded', '✅ Loaded');
+            logMessage('ar-log-container', 'AR Idle animation loaded successfully!', 'success');
+        }
+
+        // Combined Tests
+        async function loadAllAnimations() {
+            testState.combined.startTime = performance.now();
+            logMessage('combined-log-container', 'Starting combined AI + AR animations test...', 'info');
+            
+            // Reset counters
+            window.ailoadedImages = 0;
+            window.loadedAudio = 0;
+            window.arloadedImages = 0;
+            window.arloadedAudio = 0;
+            
+            // Start both tests in parallel
+            const aiPromise = loadAllAiAnimations();
+            const arPromise = loadAllArAnimations();
+            
+            // Monitor combined progress
+            const combinedInterval = setInterval(() => {
+                const aiTotal = AI_INTRO_FRAMES + AI_IDLE_FRAMES + 4; // 4 audio files
+                const arTotal = AR_INTRO_FRAMES + AR_IDLE_FRAMES + AR_GIFT_FRAMES + AR_BLOWER_FRAMES + AR_NAIL_POLISH_FRAMES + AR_MIRROR_FRAMES + 5; // 5 audio files
+                const combinedTotal = aiTotal + arTotal;
+                
+                const aiLoaded = (window.ailoadedImages || 0) + (window.loadedAudio || 0);
+                const arLoaded = (window.arloadedImages || 0) + (window.arloadedAudio || 0);
+                const combinedLoaded = aiLoaded + arLoaded;
+                
+                const progress = Math.floor((combinedLoaded / combinedTotal) * 100);
+                
+                document.getElementById('combined-progress-bar').style.width = `${progress}%`;
+                document.getElementById('combined-progress-bar').textContent = `${progress}%`;
+                document.getElementById('combined-progress-percent').textContent = `${progress}%`;
+                document.getElementById('combined-loaded-count').textContent = combinedLoaded;
+                document.getElementById('combined-total-expected').textContent = combinedTotal;
+                
+                if (progress >= 100) {
+                    clearInterval(combinedInterval);
+                    const duration = performance.now() - testState.combined.startTime;
+                    document.getElementById('test-duration').textContent = `${Math.round(duration)}ms`;
+                    logMessage('combined-log-container', `All animations loaded in ${Math.round(duration)}ms!`, 'success');
+                }
+            }, 100);
+            
+            await Promise.all([aiPromise, arPromise]);
+        }
+
+        async function runSequentialTest() {
+            testState.combined.startTime = performance.now();
+            logMessage('combined-log-container', 'Running sequential test (AI first, then AR)...', 'info');
+            
+            await loadAllAiAnimations();
+            logMessage('combined-log-container', 'AI animations complete, starting AR animations...', 'info');
+            await loadAllArAnimations();
+            
+            const duration = performance.now() - testState.combined.startTime;
+            document.getElementById('test-duration').textContent = `${Math.round(duration)}ms`;
+            logMessage('combined-log-container', `Sequential test completed in ${Math.round(duration)}ms!`, 'success');
+        }
+
+        async function runParallelTest() {
+            testState.combined.startTime = performance.now();
+            logMessage('combined-log-container', 'Running parallel test (AI and AR simultaneously)...', 'info');
+            
+            await loadAllAnimations();
+        }
+
+        // Clear functions
+        function clearAiResults() {
+            document.getElementById('ai-log-container').innerHTML = '';
+            document.getElementById('ai-progress-bar').style.width = '0%';
+            document.getElementById('ai-progress-bar').textContent = '0%';
+            document.getElementById('ai-progress-percent').textContent = '0%';
+            document.getElementById('ai-loaded-count').textContent = '0';
+            document.getElementById('ai-audio-loaded').textContent = '0';
+            document.getElementById('ai-total-expected').textContent = '0';
+            
+            updateAnimationStatus('ai-intro-item', '', 'Ready');
+            updateAnimationStatus('ai-idle-item', '', 'Ready');
+            
+            window.ailoadedImages = 0;
+            window.loadedAudio = 0;
+            window.images = [];
+            window.idleImages = [];
+            
+            // Reset player if current animation is AI
+            if (animationPlayer.currentAnimation && animationPlayer.currentAnimation.startsWith('ai-')) {
+                stopAnimation();
+                animationSelector.value = '';
+            }
+        }
+
+        function clearArResults() {
+            document.getElementById('ar-log-container').innerHTML = '';
+            document.getElementById('ar-progress-bar').style.width = '0%';
+            document.getElementById('ar-progress-bar').textContent = '0%';
+            document.getElementById('ar-progress-percent').textContent = '0%';
+            document.getElementById('ar-loaded-count').textContent = '0';
+            document.getElementById('ar-audio-loaded').textContent = '0';
+            document.getElementById('ar-total-expected').textContent = '0';
+            
+            const arItems = ['ar-intro-item', 'ar-idle-item', 'ar-gift-item', 'ar-blower-item', 'ar-nail-polish-item', 'ar-mirror-item'];
+            arItems.forEach(item => updateAnimationStatus(item, '', 'Ready'));
+            
+            window.arloadedImages = 0;
+            window.arloadedAudio = 0;
+            window.arIntroImages = [];
+            window.arIdleImages = [];
+            window.arGiftImages = [];
+            window.arBlowerImages = [];
+            window.arNailPolishImages = [];
+            window.arMirrorImages = [];
+            
+            // Reset player if current animation is AR
+            if (animationPlayer.currentAnimation && animationPlayer.currentAnimation.startsWith('ar-')) {
+                stopAnimation();
+                animationSelector.value = '';
+            }
+        }
+
+        function clearAllResults() {
+            clearAiResults();
+            clearArResults();
+            
+            document.getElementById('combined-log-container').innerHTML = '';
+            document.getElementById('combined-progress-bar').style.width = '0%';
+            document.getElementById('combined-progress-bar').textContent = '0%';
+            document.getElementById('combined-progress-percent').textContent = '0%';
+            document.getElementById('combined-loaded-count').textContent = '0';
+            document.getElementById('combined-total-expected').textContent = '0';
+            document.getElementById('test-duration').textContent = '0ms';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            logMessage('combined-log-container', 'All Animations Test Page loaded. Click buttons to start tests.', 'info');
+        });
+    </script>
+</body>
+</html>

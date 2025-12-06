@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Loading System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        #console-output { 
+            background: #f8f9fa; 
+            border: 1px solid #dee2e6; 
+            padding: 10px; 
+            margin-top: 10px; 
+            max-height: 300px; 
+            overflow-y: auto; 
+            font-family: monospace; 
+            font-size: 12px; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Loading System Test</h1>
+    
+    <div class="test-section info">
+        <h3>Test Controls</h3>
+        <button onclick="testArLoading()">Test AR Loading System</button>
+        <button onclick="testAiLoading()">Test AI Loading System</button>
+        <button onclick="clearConsole()">Clear Console</button>
+        <button onclick="resetCounters()">Reset Counters</button>
+    </div>
+    
+    <div class="test-section">
+        <h3>Loading Status</h3>
+        <div id="loading-status">
+            <p>Click a test button to start loading</p>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Console Output</h3>
+        <div id="console-output"></div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        // Override console.log to capture output
+        const originalConsoleLog = console.log;
+        const consoleOutput = document.getElementById('console-output');
+        
+        console.log = function(...args) {
+            originalConsoleLog.apply(console, args);
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        };
+
+        function updateStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('loading-status');
+            statusDiv.innerHTML = `<div class="${type}">${message}</div>`;
+        }
+
+        function clearConsole() {
+            document.getElementById('console-output').innerHTML = '';
+        }
+
+        function resetCounters() {
+            window.arloadedImages = 0;
+            window.loadedAudio = 0;
+            window.arloadedAudio = 0;
+            window.ailoadedImages = 0;
+            console.log('Counters reset');
+            updateStatus('Counters reset successfully', 'success');
+        }
+
+        async function testArLoading() {
+            console.log('=== Starting AR Loading Test ===');
+            updateStatus('Testing AR loading system...', 'info');
+            
+            // Reset AR counters
+            window.arloadedImages = 0;
+            window.arloadedAudio = 0;
+            
+            console.log('Initial AR state:', {
+                arloadedImages: window.arloadedImages,
+                arloadedAudio: window.arloadedAudio,
+                loadedAudio: window.loadedAudio
+            });
+
+            try {
+                // Test if conditionalArLoader exists
+                if (typeof conditionalArLoader === 'function') {
+                    console.log('conditionalArLoader function found');
+                    
+                    // Test the loader
+                    const result = await conditionalArLoader();
+                    console.log('AR Loading result:', result);
+                    updateStatus(`AR Loading completed: ${result.message}`, 'success');
+                } else {
+                    console.log('conditionalArLoader function not found - testing individual components');
+                    
+                    // Test AR loading components
+                    if (typeof loadArAnimations === 'function') {
+                        console.log('loadArAnimations function found');
+                        loadArAnimations();
+                        updateStatus('AR animations loading started', 'info');
+                    } else {
+                        console.log('loadArAnimations function not found');
+                    }
+                    
+                    if (typeof loadArAudio === 'function') {
+                        console.log('loadArAudio function found');
+                        loadArAudio();
+                        updateStatus('AR audio loading started', 'info');
+                    } else {
+                        console.log('loadArAudio function not found');
+                    }
+                }
+            } catch (error) {
+                console.error('AR Loading test failed:', error);
+                updateStatus(`AR Loading test failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testAiLoading() {
+            console.log('=== Starting AI Loading Test ===');
+            updateStatus('Testing AI loading system...', 'info');
+            
+            // Reset AI counters
+            window.ailoadedImages = 0;
+            window.loadedAudio = 0;
+            
+            console.log('Initial AI state:', {
+                ailoadedImages: window.ailoadedImages,
+                loadedAudio: window.loadedAudio,
+                arloadedAudio: window.arloadedAudio
+            });
+
+            try {
+                // Test AI loading components
+                if (typeof loadAiAnimations === 'function') {
+                    console.log('loadAiAnimations function found');
+                    loadAiAnimations();
+                    updateStatus('AI animations loading started', 'info');
+                } else {
+                    console.log('loadAiAnimations function not found');
+                }
+                
+                if (typeof loadAiAudio === 'function') {
+                    console.log('loadAiAudio function found');
+                    loadAiAudio();
+                    updateStatus('AI audio loading started', 'info');
+                } else {
+                    console.log('loadAiAudio function not found');
+                }
+                
+                // Wait a bit and check status
+                setTimeout(() => {
+                    console.log('AI Loading state after delay:', {
+                        ailoadedImages: window.ailoadedImages,
+                        loadedAudio: window.loadedAudio,
+                        arloadedAudio: window.arloadedAudio
+                    });
+                    updateStatus('AI loading test completed', 'success');
+                }, 3000);
+                
+            } catch (error) {
+                console.error('AI Loading test failed:', error);
+                updateStatus(`AI Loading test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            console.log('Test page loaded');
+            console.log('Available functions:', {
+                conditionalArLoader: typeof conditionalArLoader,
+                loadArAnimations: typeof loadArAnimations,
+                loadArAudio: typeof loadArAudio,
+                loadAiAnimations: typeof loadAiAnimations,
+                loadAiAudio: typeof loadAiAudio,
+                updateLoadingBar: typeof updateLoadingBar,
+                updateintroLoadingBar: typeof updateintroLoadingBar
+            });
+        });
+    </script>
+</body>
+</html>

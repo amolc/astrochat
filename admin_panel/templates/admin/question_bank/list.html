@@ -1,0 +1,949 @@
+{% extends "admin_panel/base.html" %}
+{% load i18n admin_urls static admin_list %}
+
+{% block title %}Question Bank Management - IvyBears Admin{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <div class="dashboard-title">
+        <h1>Question Bank Management</h1>
+        <p>View and manage predefined question-answer pairs</p>
+    </div>
+    <div class="dashboard-actions">
+        <button class="btn btn-primary refresh-btn" onclick="location.reload();">
+            <i class="fas fa-sync-alt"></i> Refresh Data
+        </button>
+    </div>
+</div>
+
+<div class="dashboard-container">
+    <!-- Question Bank Statistics Summary -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Questions</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ entries|length }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-question-circle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Categories</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ categories|length }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-folder fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Positive Feedback</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.total_positive_feedback }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-thumbs-up fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Negative Feedback</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.total_negative_feedback }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-thumbs-down fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Question Form -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+            <h6 class="m-0 font-weight-bold text-primary">Add New Question</h6>
+        </div>
+        <div class="card-body">
+            <form method="post" action="/admin-panel/question-bank/add/">
+                {% csrf_token %}
+                <!-- Debug info to verify form submission -->
+                {% if messages %}
+                <div class="alert alert-info">
+                    {% for message in messages %}
+                    <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="question">Question:</label>
+                        <textarea class="form-control" id="question" name="question" rows="3" required></textarea>
+                        <small class="form-text text-muted">Optional: If left blank, the answer will be generated using the Ada chatbot.</small>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="answer">Answer:</label>
+                        <textarea class="form-control" id="answer" name="answer" rows="4" placeholder="Provide a custom answer (optional)"></textarea>
+                        <div class="d-flex align-items-center mt-2">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="generateAnswer(this)">Generate Answer</button>
+                            <small class="form-text text-muted ml-2">Draft via Ada; edit before saving.</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="category">Category:</label>
+                        <select class="form-control" id="category" name="category">
+                            <option value="">Select Category</option>
+                            {% for category in categories %}
+                            <option value="{{ category }}">{{ category }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">Or enter a new category below</small>
+                        <input type="text" class="form-control mt-2" id="new_category" name="new_category" placeholder="New Category">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="tags">Tags (comma separated):</label>
+                        <input type="text" class="form-control" id="tags" name="tags">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Add Question</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Text File Upload -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+            <h6 class="m-0 font-weight-bold text-primary">Quick Text File Upload</h6>
+        </div>
+        <div class="card-body">
+            <form method="post" action="{% url 'admin_panel:question_bank_import' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="quickTextFile">Upload Text File (.txt):</label>
+                    <input type="file" class="form-control-file" id="quickTextFile" name="importFile" accept=".txt" required>
+                    <small class="form-text text-muted">Upload a text file with questions (one per line or numbered format). Questions will be automatically answered and added to the question bank.</small>
+                </div>
+                <button type="submit" class="btn btn-info">Upload and Process</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Filter Questions</h6>
+        </div>
+        <div class="card-body">
+            <form id="filterForm" method="get" class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="category">Category:</label>
+                    <select class="form-control" id="category" name="category">
+                        <option value="">All Categories</option>
+                        {% for category in categories %}
+                        <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="search">Search:</label>
+                    <input type="text" class="form-control" id="search" name="search" value="{{ search_query }}" placeholder="Search questions or answers...">
+                </div>
+                <div class="col-md-2 mb-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary btn-block">Apply Filters</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Question Bank Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+            <h6 class="m-0 font-weight-bold text-primary">Question Bank Entries</h6>
+            <div class="dropdown no-arrow">
+                <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
+                    <div class="dropdown-header">Actions:</div>
+                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#addQuestionModal">
+                        <i class="fas fa-plus fa-sm fa-fw mr-2 text-gray-400"></i>
+                        Add New Question
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="#" onclick="exportQuestions()">
+                        <i class="fas fa-download fa-sm fa-fw mr-2 text-gray-400"></i>
+                        Export Questions
+                    </a>
+                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#importQuestionsModal">
+                        <i class="fas fa-upload fa-sm fa-fw mr-2 text-gray-400"></i>
+                        Import Questions
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="questionBankTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>Answer</th>
+                            <th>Category</th>
+                            <th>Feedback</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in entries %}
+                        <tr data-question-id="{{ entry.id }}">
+                            <td>{{ entry.question|truncatechars:50 }}</td>
+                            <td>{{ entry.answer|truncatechars:50 }}</td>
+                            <td>{{ entry.category|default:"Uncategorized" }}</td>
+                            <td>
+                                <span class="text-success">
+                                    <i class="fas fa-thumbs-up"></i> {{ entry.positive_feedback }}
+                                </span>
+                                <span class="text-danger ml-2">
+                                    <i class="fas fa-thumbs-down"></i> {{ entry.negative_feedback }}
+                                </span>
+                            </td>
+                            <td>{{ entry.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>
+                                <button class="btn btn-sm btn-info" onclick="viewQuestion('{{ entry.id }}')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteQuestion('{{ entry.id }}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center">No question bank entries found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- View Question Modal -->
+<div class="modal fade" id="viewQuestionModal" tabindex="-1" role="dialog" aria-labelledby="viewQuestionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewQuestionModalLabel">Question Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="viewQuestionModalBody">
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div id="suggestionArea" style="display: none;" class="px-3 pb-3">
+                <div class="form-group">
+                    <label for="suggestionText"><strong>Suggestions for regeneration:</strong></label>
+                    <textarea class="form-control" id="suggestionText" rows="3" placeholder="Enter suggestions to help generate a better answer..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div>
+                    <button type="button" id="regenerateBtn" class="btn btn-warning" style="display: none;">
+                        <i class="fas fa-sync-alt"></i> Regenerate Answer
+                    </button>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Question Modal -->
+<div class="modal fade" id="addQuestionModal" tabindex="-1" role="dialog" aria-labelledby="addQuestionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addQuestionModalLabel">Add New Question</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addQuestionForm" method="post" action="{% url 'admin_panel:question_bank_add' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="question">Question:</label>
+                        <textarea class="form-control" id="question" name="question" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="answer">Answer:</label>
+                        <textarea class="form-control" id="answer" name="answer" rows="4" required></textarea>
+                        <div class="d-flex align-items-center mt-2">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="generateAnswer(this)">Generate Answer</button>
+                            <small class="form-text text-muted ml-2">Generates an Ada draft based on the question.</small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category:</label>
+                        <input type="text" class="form-control" id="category" name="category" list="categoryList">
+                        <datalist id="categoryList">
+                            {% for category in categories %}
+                            <option value="{{ category }}">
+                            {% endfor %}
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="tags">Tags (comma separated):</label>
+                        <input type="text" class="form-control" id="tags" name="tags" placeholder="tag1, tag2, tag3">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="document.getElementById('addQuestionForm').submit();">Add Question</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Import Questions Modal -->
+<div class="modal fade" id="importQuestionsModal" tabindex="-1" role="dialog" aria-labelledby="importQuestionsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="importQuestionsModalLabel">Import Questions</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="importQuestionsForm" method="post" action="{% url 'admin_panel:question_bank_import' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <!-- Processing Type Selection -->
+                    <div class="form-group">
+                        <label>Processing Type:</label>
+                        <div class="custom-control custom-radio">
+                            <input type="radio" id="singleFile" name="processing_mode" value="single_file" class="custom-control-input" checked onchange="toggleProcessingMode()">
+                            <label class="custom-control-label" for="singleFile">Single File Upload</label>
+                        </div>
+                        <div class="custom-control custom-radio">
+                            <input type="radio" id="directoryProcess" name="processing_mode" value="directory" class="custom-control-input" onchange="toggleProcessingMode()">
+                            <label class="custom-control-label" for="directoryProcess">Directory Processing</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Single File Upload Section -->
+                    <div id="singleFileSection">
+                        <div class="form-group">
+                            <label for="importFile">Upload File:</label>
+                            <input type="file" class="form-control-file" id="importFile" name="importFile" accept=".json,.csv,.txt" onchange="checkFileSize(this)">
+                        </div>
+                    </div>
+                    
+                    <!-- Directory Processing Section -->
+                    <div id="directorySection" style="display: none;">
+                        <div class="form-group">
+                            <label for="directoryPath">Directory Path:</label>
+                            <input type="text" class="form-control" id="directoryPath" name="directory_path" placeholder="/path/to/your/training/data/directory">
+                            <small class="form-text text-muted">Enter the full path to the directory containing training data files (.txt, .json, .csv)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="asyncProcessing" name="async_processing">
+                            <label class="custom-control-label" for="asyncProcessing">
+                                Process large file asynchronously (recommended for files > 1MB)
+                            </label>
+                        </div>
+                    </div>
+                    <div class="alert alert-info">
+                        <p><strong>Supported formats:</strong></p>
+                        <p><strong>JSON:</strong> Array of objects with "question", "answer", "category" (optional), and "tags" (optional) fields.</p>
+                        <p><strong>CSV:</strong> Headers should include "question", "answer", "category" (optional), and "tags" (optional).</p>
+                        <p><strong>TXT:</strong> Text file with numbered questions (e.g., "1. How do IvyBears...") or lines ending with question marks. Questions will be automatically answered using the Ada chatbot.</p>
+                    </div>
+                </form>
+                
+                <!-- Recent Upload Tasks Section -->
+                <div class="mt-4">
+                    <h6>Recent Upload Tasks</h6>
+                    <div id="uploadTasksContainer">
+                        <div class="text-center">
+                            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                <span class="sr-only">Loading tasks...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="submitImportForm()">Import</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentQuestionId = null;
+    let currentQuestion = '';
+    let currentAnswer = '';
+    
+    // View question details
+    function viewQuestion(questionId) {
+        // Initialize and show the modal using jQuery syntax (Bootstrap 4)
+        $('#viewQuestionModal').modal('show');
+        
+        // Set loading spinner
+        document.getElementById('viewQuestionModalBody').innerHTML = '<div class="text-center"><div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div></div>';
+        
+        // Hide suggestion area and regenerate button initially
+        document.getElementById('suggestionArea').style.display = 'none';
+        document.getElementById('regenerateBtn').style.display = 'none';
+        
+        // Store current question ID for regeneration
+        currentQuestionId = questionId;
+        
+        // Store current question and answer for reference
+        currentQuestion = '';
+        
+        // Fetch question details via AJAX
+        $.ajax({
+            url: "{% url 'admin_panel:question_bank_detail' %}",
+            data: { id: questionId },
+            dataType: 'json',
+            error: function(xhr, status, error) {
+                document.getElementById('viewQuestionModalBody').innerHTML = '<div class="alert alert-danger">Error loading question details: ' + error + '</div>';
+            },
+            success: function(data) {
+                // Store current question and answer for reference
+                currentQuestion = data.question;
+                currentAnswer = data.answer;
+                
+                // Format the answer with proper styling like the chatbot
+                const formattedAnswer = data.answer.replace(/\n/g, '<br>');
+                
+                let content = `
+                    <div class="question-detail">
+                        <h5>Question:</h5>
+                        <p>${data.question}</p>
+                        
+                        <h5>Answer:</h5>
+                        <div class="chatbot-style-answer p-3 border rounded" style="background-color: #f8f9fa; white-space: pre-line; font-family: 'Avenir Book', sans-serif;">
+                            ${formattedAnswer}
+                        </div>
+                        
+                        <div class="feedback-controls mt-2 mb-3">
+                            <div class="d-flex align-items-center">
+                                <span class="mr-2">Was this answer helpful?</span>
+                                <button class="btn btn-sm btn-outline-success mr-2" onclick="provideFeedback(${data.id}, 'positive')">
+                                    <i class="fas fa-thumbs-up"></i> Yes
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="provideFeedback(${data.id}, 'negative')">
+                                    <i class="fas fa-thumbs-down"></i> No
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <h5 class="mt-3">Category:</h5>
+                        <p>${data.category || 'Uncategorized'}</p>
+                        
+                        <h5>Tags:</h5>
+                        <p>${data.tags && data.tags.length ? data.tags.join(', ') : 'None'}</p>
+                        
+                        <h5>Feedback:</h5>
+                        <p>
+                            <span class="text-success"><i class="fas fa-thumbs-up"></i> ${data.positive_feedback}</span>
+                            <span class="text-danger ml-3"><i class="fas fa-thumbs-down"></i> ${data.negative_feedback}</span>
+                        </p>
+                        
+                        <h5>Created:</h5>
+                        <p>${data.created_at}</p>
+                        
+                        <h5>Last Updated:</h5>
+                        <p>${data.updated_at}</p>
+                    </div>
+                `;
+                document.getElementById('viewQuestionModalBody').innerHTML = content;
+                
+                // Show suggestion area and regenerate button
+                document.getElementById('suggestionArea').style.display = 'block';
+                document.getElementById('regenerateBtn').style.display = 'inline-block';
+            },
+            error: function() {
+                document.getElementById('viewQuestionModalBody').innerHTML = '<div class="alert alert-danger">Error loading question details.</div>';
+            }
+        });
+    }
+    
+    // Provide feedback for an answer
+    function provideFeedback(questionId, feedbackType) {
+        // Send feedback to the server
+        fetch("{% url 'admin_panel:question_bank_feedback' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": "{{ csrf_token }}"
+            },
+            body: new URLSearchParams({
+                id: questionId,
+                feedback_type: feedbackType
+            })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Server responded with status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Feedback updated:', data);
+            
+            // Find the feedback section in the modal
+            const feedbackHeadings = document.querySelectorAll('#viewQuestionModalBody h5');
+            let feedbackText = null;
+            
+            // Find the heading that contains "Feedback:" text
+            feedbackHeadings.forEach(heading => {
+                if (heading.textContent.includes('Feedback:')) {
+                    feedbackText = heading.nextElementSibling;
+                }
+            });
+            
+            if (feedbackText) {
+                feedbackText.innerHTML = `
+                    <span class="text-success"><i class="fas fa-thumbs-up"></i> ${data.positive_feedback}</span>
+                    <span class="text-danger ml-3"><i class="fas fa-thumbs-down"></i> ${data.negative_feedback}</span>
+                `;
+            }
+            
+            // Update feedback counts in the table row
+            const tableRow = document.querySelector(`tr[data-question-id="${questionId}"]`);
+            if (tableRow) {
+                const feedbackCell = tableRow.querySelector('td:nth-child(5)');
+                if (feedbackCell) {
+                    feedbackCell.innerHTML = `
+                        <span class="text-success">
+                            <i class="fas fa-thumbs-up"></i> ${data.positive_feedback}
+                        </span>
+                        <span class="text-danger ml-2">
+                            <i class="fas fa-thumbs-down"></i> ${data.negative_feedback}
+                        </span>
+                    `;
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error providing feedback:', error);
+            alert('Error providing feedback. Please try again.');
+        });
+    }
+    
+    // Delete question
+    function deleteQuestion(questionId) {
+        if (confirm('Are you sure you want to delete this question? This action cannot be undone.')) {
+            // Submit delete request via AJAX
+            $.post("{% url 'admin_panel:question_bank_delete' %}", {
+                id: questionId,
+                csrfmiddlewaretoken: '{{ csrf_token }}'
+            }).done(function(data) {
+                if (data.success) {
+                    alert('Question deleted successfully.');
+                    location.reload();
+                } else {
+                    alert('Error deleting question: ' + data.error);
+                }
+            }).fail(function() {
+                alert('Error deleting question. Please try again.');
+            });
+        }
+    }
+    
+    // Regenerate answer
+    document.getElementById('regenerateBtn').addEventListener('click', function() {
+        if (!currentQuestionId) return;
+        
+        const suggestionText = document.getElementById('suggestionText').value;
+        // Save the current modal content
+        const originalContent = document.getElementById('viewQuestionModalBody').innerHTML;
+        
+        // Show a more informative loading message
+        document.getElementById('viewQuestionModalBody').innerHTML = `
+            <div class="text-center p-4">
+                <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <div class="mt-3">
+                    <h5>Generating new answer...</h5>
+                    <p class="text-muted">This may take up to 30 seconds. Please wait.</p>
+                </div>
+            </div>
+        `;
+        
+        // Send regeneration request
+        fetch("{% url 'admin_panel:question_bank_regenerate' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": "{{ csrf_token }}"
+            },
+            body: new URLSearchParams({
+                id: currentQuestionId,
+                suggestion: suggestionText
+            })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Server responded with status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                // Update the answer field directly instead of reloading
+                viewQuestion(currentQuestionId);
+                
+                // Clear suggestion text
+                document.getElementById('suggestionText').value = '';
+            } else {
+                document.getElementById('viewQuestionModalBody').innerHTML = '<div class="alert alert-danger">Error: ' + (data.error || 'Failed to regenerate answer') + '</div>';
+            }
+        })
+        .catch(error => {
+            console.error('Error regenerating answer:', error);
+            document.getElementById('viewQuestionModalBody').innerHTML = '<div class="alert alert-danger">Error regenerating answer. Please try again later.</div>';
+        });
+    });
+    
+    // Export questions
+    function exportQuestions() {
+        window.location.href = "{% url 'admin_panel:question_bank_export' %}";
+    }
+    
+    // Check file size and auto-enable async processing for large files
+    function checkFileSize(input) {
+        if (input.files && input.files[0]) {
+            const fileSize = input.files[0].size; // in bytes
+            const fileSizeMB = fileSize / (1024 * 1024); // convert to MB
+            
+            if (fileSizeMB > 1) {
+                document.getElementById('asyncProcessing').checked = true;
+                alert('Large file detected (> 1MB). Async processing has been enabled for better performance.');
+            }
+        }
+    }
+    
+    // Submit import form with proper handling
+    function submitImportForm() {
+        const form = document.getElementById('importQuestionsForm');
+        const asyncProcessing = document.getElementById('asyncProcessing').checked;
+        const processingMode = document.querySelector('input[name="processing_mode"]:checked').value;
+        
+        // Validate form based on processing mode
+        if (processingMode === 'single_file') {
+            const fileInput = document.getElementById('importFile');
+            if (!fileInput.files || !fileInput.files[0]) {
+                alert('Please select a file to upload.');
+                return;
+            }
+        } else if (processingMode === 'directory') {
+            const directoryPath = document.getElementById('directoryPath').value.trim();
+            if (!directoryPath) {
+                alert('Please enter a directory path.');
+                return;
+            }
+        }
+        
+        if (asyncProcessing) {
+            // For async processing, submit via AJAX
+            const formData = new FormData(form);
+            
+            // Show loading state
+            const submitBtn = event.target;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> Processing...';
+            submitBtn.disabled = true;
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const message = processingMode === 'directory' 
+                        ? 'Directory processing task created successfully! Processing will continue in the background. You can check the status below.'
+                        : 'File uploaded successfully! Processing will continue in the background. You can check the status below.';
+                    alert(message);
+                    loadUploadTasks(); // Refresh task list
+                    form.reset();
+                    document.getElementById('asyncProcessing').checked = false;
+                    // Reset to single file mode
+                    document.getElementById('singleFile').checked = true;
+                    toggleProcessingMode();
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to process request'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error processing request. Please try again.');
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        } else {
+            // For sync processing, submit form normally
+            form.submit();
+        }
+    }
+    
+    // Toggle processing mode sections
+    function toggleProcessingMode() {
+        const processingMode = document.querySelector('input[name="processing_mode"]:checked').value;
+        const singleFileSection = document.getElementById('singleFileSection');
+        const directorySection = document.getElementById('directorySection');
+        const importFileInput = document.getElementById('importFile');
+        const directoryPathInput = document.getElementById('directoryPath');
+        
+        if (processingMode === 'single_file') {
+            singleFileSection.style.display = 'block';
+            directorySection.style.display = 'none';
+            importFileInput.required = true;
+            directoryPathInput.required = false;
+        } else if (processingMode === 'directory') {
+            singleFileSection.style.display = 'none';
+            directorySection.style.display = 'block';
+            importFileInput.required = false;
+            directoryPathInput.required = true;
+        }
+    }
+    
+    // Load upload tasks
+    function loadUploadTasks() {
+        fetch("{% url 'admin_panel:question_bank_tasks' %}")
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    displayUploadTasks(data.tasks);
+                } else {
+                    document.getElementById('uploadTasksContainer').innerHTML = '<div class="alert alert-danger">Error loading tasks.</div>';
+                }
+            })
+            .catch(error => {
+                console.error('Error loading tasks:', error);
+                document.getElementById('uploadTasksContainer').innerHTML = '<div class="alert alert-danger">Error loading tasks.</div>';
+            });
+    }
+    
+    // Display upload tasks
+    function displayUploadTasks(tasks) {
+        const container = document.getElementById('uploadTasksContainer');
+        
+        if (!tasks || tasks.length === 0) {
+            container.innerHTML = '<p class="text-muted">No recent upload tasks.</p>';
+            return;
+        }
+        
+        let html = '<div class="list-group">';
+        tasks.forEach(task => {
+            const statusBadge = getStatusBadge(task.status);
+            const progressBar = task.status === 'processing' ? getProgressBar(task.progress) : '';
+            
+            html += `
+                <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">${task.original_filename}</h6>
+                        <small>${formatDate(task.created_at)}</small>
+                    </div>
+                    <p class="mb-1">
+                        <span class="badge ${statusBadge.class}">${statusBadge.text}</span>
+                        ${task.status === 'processing' ? `<span class="text-muted ml-2">${task.processed}/${task.total} questions</span>` : ''}
+                    </p>
+                    ${progressBar}
+                    ${task.error_message ? `<small class="text-danger">Error: ${task.error_message}</small>` : ''}
+                </div>
+            `;
+        });
+        html += '</div>';
+        
+        container.innerHTML = html;
+    }
+    
+    // Get status badge
+    function getStatusBadge(status) {
+        const badges = {
+            'pending': { class: 'badge-warning', text: 'Pending' },
+            'processing': { class: 'badge-primary', text: 'Processing' },
+            'completed': { class: 'badge-success', text: 'Completed' },
+            'failed': { class: 'badge-danger', text: 'Failed' }
+        };
+        return badges[status] || { class: 'badge-secondary', text: status };
+    }
+    
+    // Get progress bar
+    function getProgressBar(progress) {
+        const percentage = Math.round(progress * 100);
+        return `
+            <div class="progress mt-2" style="height: 6px;">
+                <div class="progress-bar" role="progressbar" style="width: ${percentage}%" aria-valuenow="${percentage}" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        `;
+    }
+    
+    // Format date
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+        
+        if (diffMins < 1) return 'Just now';
+        if (diffMins < 60) return `${diffMins}m ago`;
+        if (diffHours < 24) return `${diffHours}h ago`;
+        if (diffDays < 7) return `${diffDays}d ago`;
+        
+        return date.toLocaleDateString();
+    }
+    
+    // Initialize DataTable with vanilla JavaScript
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof $ !== 'undefined') {
+            $('#questionBankTable').DataTable({
+                "order": [[4, "desc"]], // Sort by created date by default
+                "pageLength": 25
+            });
+            
+            // Load upload tasks when import modal is shown
+            $('#importQuestionsModal').on('shown.bs.modal', function () {
+                loadUploadTasks();
+            });
+            
+            // Refresh task list every 5 seconds if modal is open
+            let taskRefreshInterval;
+            $('#importQuestionsModal').on('shown.bs.modal', function () {
+                taskRefreshInterval = setInterval(loadUploadTasks, 5000);
+            });
+            
+            $('#importQuestionsModal').on('hidden.bs.modal', function () {
+                if (taskRefreshInterval) {
+                    clearInterval(taskRefreshInterval);
+                }
+            });
+        } else {
+            console.log('DataTables not initialized - jQuery not available');
+        }
+    });
+
+    // Generate an answer for the current form's question and populate the answer field
+    function generateAnswer(buttonEl) {
+        const form = buttonEl.closest('form');
+        if (!form) {
+            alert('Form not found.');
+            return;
+        }
+
+        const questionField = form.querySelector('textarea[name="question"]');
+        const answerField = form.querySelector('textarea[name="answer"]');
+        if (!questionField) {
+            alert('Question field not found.');
+            return;
+        }
+
+        const question = (questionField.value || '').trim();
+        if (!question) {
+            alert('Please enter a question first.');
+            return;
+        }
+
+        const originalBtnText = buttonEl.innerHTML;
+        buttonEl.disabled = true;
+        buttonEl.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Generating...';
+        if (answerField) {
+            answerField.value = 'Generating answer...';
+        }
+
+        fetch("{% url 'admin_panel:question_bank_generate_answer' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: new URLSearchParams({ question: question })
+        })
+        .then(resp => {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.json();
+        })
+        .then(data => {
+            if (data.success) {
+                if (answerField) {
+                    answerField.value = data.answer;
+                }
+            } else {
+                alert('Error generating answer: ' + (data.error || 'Unknown error'));
+                if (answerField) {
+                    answerField.value = '';
+                }
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            alert('Failed to generate answer.');
+            if (answerField) {
+                answerField.value = '';
+            }
+        })
+        .finally(() => {
+            buttonEl.disabled = false;
+            buttonEl.innerHTML = originalBtnText;
+        });
+    }
+</script>
+{% endblock %}

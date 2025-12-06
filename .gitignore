@@ -1,0 +1,39 @@
+.env
+data/
+venv/
+__pycache__/
+gunicorn.pid
+gunicorn_error.log
+logs/
+gunicorn.log
+
+# Log files
+*.log
+*.logs
+debug*.log
+error*.log
+access*.log
+pm2*.log
+qdrant_debug.log
+
+# Database files
+*.sqlite3
+db.sqlite3
+
+# Python cache
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+.pytest_cache/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+frontend/node_modules
+
+# OS files
+.DS_Store
+Thumbs.db

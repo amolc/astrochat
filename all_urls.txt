@@ -1,0 +1,42 @@
+# IvyBears Product URLs - Extracted from Codebase
+# Generated for URL functionality testing
+
+## Product URLs from ada_product_recommendations.py
+https://www.ivybears.de/products/women-s-hair-vitamins-2er-set
+https://www.ivybears.de/products/ivybears-mens-hair-vitamins
+https://www.ivybears.de/products/ivybears-vibrant-skin
+https://www.ivybears.de/products/ivybears-boost-immune
+https://www.ivybears.de/products/ivybears-stress-relief
+https://www.ivybears.de/products/ivybears-restful-sleep
+https://www.ivybears.de/products/ivybears-protein-boost
+https://www.ivybears.de/products/ivybears-boost-energy
+https://www.ivybears.de/products/ivybears-superpower-kids
+https://www.ivybears.de/products/ivybears-superpower-kids-2er-pack
+https://www.ivybears.de/products/ivybears-boost-energy-3er-pack
+https://www.ivybears.de/products/ivybears-restful-sleep-6er-pack
+https://www.ivybears.de/products/selflove-womens-hair-boost-immune-restful-sleep-vibrant-skin-set
+https://www.ivybears.de/products/womens-hair-vibrant-skin-restful-sleep
+https://www.ivybears.de/products/womens-hair-vitamins-vibrant-skin-boost-immune
+https://www.ivybears.de/products/vibrant-skin-womens-hair-vitamins-3er-set
+https://www.ivybears.de/products/boost-energy-1
+https://www.ivybears.de/products/restful-sleep-1
+https://www.ivybears.de/products/selflove
+https://www.ivybears.de/products/women-s-hair-vibrant-skin-restful-sleep
+https://www.ivybears.de/products/women-s-hair-vitamins-vibrant-skin-boost-immune
+
+## Product URLs from product_recommendations.py
+https://www.ivybears.de/products/women-s-hair-vitamins
+https://www.ivybears.de/products/ivybears-womens-hair-professional
+https://www.ivybears.de/products/ivybears-boost-tan
+
+## Main Store URL
+https://www.ivybears.de/
+
+## Summary
+Total unique ivybears.de URLs: 24
+Main store URL: 1
+
+## Notes
+- All URLs should be tested for functionality
+- Bundle and multi-pack products have specific URLs
+- Only ada_product_recommendations.py and product_recommendations.py are now active

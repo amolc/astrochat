@@ -1,0 +1,5 @@
+=== Ivybears Product Count Investigation Results ===
+
+Old message patterns found in page source: 0
+
+Total page source length: 22607 characters

@@ -1,0 +1,183 @@
+{
+  "test_metadata": {
+    "date": "2025-11-09T09:58:47.664648"
+  },
+  "results": {
+    "en": [
+      {
+        "question": "What is Ivybears most popular product?",
+        "response": "IvyBears' most popular product is the IvyBears Beauty Gummies. These delicious gummies are designed to support healthy hair, skin, and nails, making them a favorite among customers seeking a natural w...",
+        "response_length": 1054,
+        "time": 6.03,
+        "status": "success"
+      },
+      {
+        "question": "Are Ivybears gummies vegan and sugar-free?",
+        "response": "IvyBears gummies are indeed vegan and made with natural flavors, which means they do not contain any animal-derived ingredients. However, they do contain sugar; specifically, they are sweetened with o...",
+        "response_length": 2093,
+        "time": 4.27,
+        "status": "success"
+      },
+      {
+        "question": "How many products does Ivybears have?",
+        "response": "IvyBears offers a range of products designed to support various aspects of wellness, including hair, skin, and nail health. Currently, they have several formulations available, each targeting differen...",
+        "response_length": 537,
+        "time": 3.31,
+        "status": "success"
+      },
+      {
+        "question": "Do IvyBears contain any artificial ingredients?",
+        "response": "No, IvyBears do not contain any artificial ingredients. They are made with natural flavors and are free from artificial colors and preservatives, ensuring a healthier choice for your wellness routine....",
+        "response_length": 863,
+        "time": 5.73,
+        "status": "success"
+      },
+      {
+        "question": "How long before Ivybears show visible results?",
+        "response": "Visible results from IvyBears Hair Vitamins typically appear after 3 to 6 months of consistent use. It's important to take the recommended dosage of 2 gummies per day to ensure optimal results. Indivi...",
+        "response_length": 616,
+        "time": 4.14,
+        "status": "success"
+      },
+      {
+        "question": "Are Ivybears clinically tested for effectiveness?",
+        "response": "IvyBears products are not specifically labeled as clinically tested for effectiveness. However, they are manufactured in Germany under strict quality control standards and are lab-tested for purity an...",
+        "response_length": 866,
+        "time": 4.2,
+        "status": "success"
+      }
+    ],
+    "zh": [
+      {
+        "question": "Ivybears最受欢迎的产品是什么？",
+        "response": "IvyBears最受欢迎的产品是我们的维生素软糖，这些软糖不仅美味，而且富含多种营养成分，帮助支持整体健康。尤其是我们的美发维生素软糖，深受消费者喜爱，因其能促进头发的健康生长和光泽。\n\n以下是一些关于我们受欢迎产品的关键特点：\n\n- <strong>营养成分</strong>：富含生物素、维生素A、C、D和E，能够有效支持头发、皮肤和指甲的健康。\n- <strong>素食和无麸质</strong...",
+        "response_length": 307,
+        "time": 6.18,
+        "status": "success"
+      },
+      {
+        "question": "Ivybears软糖是素食和无糖的吗？",
+        "response": "IvyBears 软糖是素食的，但它们并不是无糖的。我们的软糖使用天然成分和风味，确保每一口都美味可口，同时适合素食者。 <br><br>- IvyBears 软糖是采用植物性成分制作，适合素食者。<br>- 软糖中使用的糖分来自天然来源，而非人工添加。<br>- 我们的产品不含任何人造色素或防腐剂。<br><br>如果你对我们的产品有更多问题或需要进一步的信息，请随时问我！\n\n**My IvyB...",
+        "response_length": 1550,
+        "time": 5.07,
+        "status": "success"
+      },
+      {
+        "question": "Ivybears有多少种产品？",
+        "response": "IvyBears目前提供多种健康补充产品，主要包括以下几类：\n\n1. <strong>免疫支持</strong>：例如维生素C和锌的美味软糖，旨在增强免疫系统。\n2. <strong>美容系列</strong>：如美发、美肤和美甲的软糖，含有生物素和其他营养成分，有助于提升头发、皮肤和指甲的健康。\n3. <strong>维生素和矿物质</strong>：包括多种维生素软糖，旨在提供日常所需的营养补...",
+        "response_length": 286,
+        "time": 5.93,
+        "status": "success"
+      },
+      {
+        "question": "IvyBears含有人工成分吗？",
+        "response": "IvyBears 产品不含人工成分。我们的软糖是采用天然风味制造的，确保健康和美味。具体来说，IvyBears 软糖是：\n\n- <strong>纯素</strong>：不含任何动物成分，适合素食者。\n- <strong>无麸质</strong>：适合对麸质敏感的人群。\n- <strong>无人工色素和防腐剂</strong>：确保产品的纯净性和天然性。\n\n我们致力于提供高质量、健康的选择。如果你有...",
+        "response_length": 217,
+        "time": 6.05,
+        "status": "success"
+      },
+      {
+        "question": "Ivybears多久能看到明显效果？",
+        "response": "IvyBears的头发维生素通常在持续使用3到6个月后能看到明显效果。为了获得最佳的结果，建议每天坚持服用2颗软糖。每个人的身体状况和反应不同，因此效果可能会有所差异。<br><br>- 维生素的成分经过严格的实验室测试，确保纯度和效力。<br>- 定期使用可以帮助改善头发的健康与生长。<br><br>如果你有其他问题或想了解更多关于产品的信息，请随时问我！",
+        "response_length": 180,
+        "time": 5.14,
+        "status": "success"
+      },
+      {
+        "question": "Ivybears经过临床测试有效吗？",
+        "response": "IvyBears的产品经过严格的质量控制标准制造，并且所有产品都经过实验室测试以确保其纯度和效力。虽然我们没有具体的临床试验数据，但我们致力于提供高质量的产品，旨在支持整体健康和福利。\n\n以下是一些关于IvyBears产品的关键信息：\n\n- <strong>制造标准</strong>：所有产品均在德国生产，确保符合严格的质量标准。\n- <strong>成分</strong>：IvyBears的糖果...",
+        "response_length": 321,
+        "time": 6.42,
+        "status": "success"
+      }
+    ],
+    "de": [
+      {
+        "question": "Was ist Ivybears beliebtestes Produkt?",
+        "response": "IvyBears beliebtestes Produkt sind die \"IvyBears Hair Vitamins.\" Diese speziellen Gummibärchen sind darauf ausgelegt, das Haarwachstum zu unterstützen und die Haarqualität zu verbessern. Sie enthalten...",
+        "response_length": 857,
+        "time": 5.06,
+        "status": "success"
+      },
+      {
+        "question": "Sind Ivybears Gummis vegan und zuckerfrei?",
+        "response": "Ja, IvyBears Gummis sind vegan und enthalten keinen Zucker. Sie werden mit natürlichen Aromen hergestellt und sind glutenfrei, was sie zu einer gesunden Wahl für viele Menschen macht. \n\nHier sind eini...",
+        "response_length": 2227,
+        "time": 22.13,
+        "status": "success"
+      },
+      {
+        "question": "Wie viele Produkte hat Ivybears?",
+        "response": "IvyBears bietet eine Vielzahl von Produkten an, die sich auf die Unterstützung von Gesundheit und Wohlbefinden konzentrieren. Zu den Hauptkategorien gehören:\n- <strong><strong>Haarvitamine</strong></s...",
+        "response_length": 733,
+        "time": 5.19,
+        "status": "success"
+      },
+      {
+        "question": "Enthalten IvyBears künstliche Zutaten?",
+        "response": "Nein, IvyBears enthalten keine künstlichen Zutaten. Unsere Gummis sind vegan, glutenfrei und bestehen aus natürlichen Aromen. Zudem verwenden wir keine künstlichen Farben oder Konservierungsstoffe, um...",
+        "response_length": 884,
+        "time": 6.67,
+        "status": "success"
+      },
+      {
+        "question": "Wie lange dauert es, bis Ivybears sichtbare Ergebnisse zeigen?",
+        "response": "Die sichtbaren Ergebnisse der IvyBears Hair Vitamins sind normalerweise nach 3 bis 6 Monaten konsequenter Einnahme zu erwarten. Es ist wichtig, die empfohlene Dosierung von 2 Gummibärchen pro Tag einz...",
+        "response_length": 813,
+        "time": 6.39,
+        "status": "success"
+      },
+      {
+        "question": "Wurden Ivybears klinisch auf Wirksamkeit getestet?",
+        "response": "IvyBears-Produkte sind nicht spezifisch klinisch getestet, jedoch werden sie unter strengen Qualitätskontrollen in Deutschland hergestellt. Alle Produkte werden im Labor auf Reinheit und Potenz getest...",
+        "response_length": 833,
+        "time": 5.35,
+        "status": "success"
+      }
+    ],
+    "es": [
+      {
+        "question": "¿Cuál es el producto más popular de Ivybears?",
+        "response": "El producto más popular de IvyBears es, sin duda, sus gomitas de biotina. Estas gomitas están diseñadas para promover el crecimiento saludable del cabello, la piel y las uñas, lo que las convierte en ...",
+        "response_length": 899,
+        "time": 6.94,
+        "status": "success"
+      },
+      {
+        "question": "¿Son las gomitas de Ivybears veganas y sin azúcar?",
+        "response": "Las gomitas de IvyBears son efectivamente veganas, lo que significa que no contienen ingredientes de origen animal. Sin embargo, es importante señalar que no están específicamente etiquetadas como \"si...",
+        "response_length": 2285,
+        "time": 21.74,
+        "status": "success"
+      },
+      {
+        "question": "¿Cuántos productos tiene Ivybears?",
+        "response": "IvyBears ofrece una variedad de productos, específicamente cuatro tipos de gomitas que se centran en diferentes aspectos de la salud y el bienestar. Estos incluyen:\n- <strong><strong>IvyBears Beauty</...",
+        "response_length": 743,
+        "time": 6.02,
+        "status": "success"
+      },
+      {
+        "question": "¿Contienen IvyBears ingredientes artificiales?",
+        "response": "No, los gummies de IvyBears no contienen ingredientes artificiales. Están hechos con sabores naturales y no incluyen colorantes o conservantes artificiales. Esto los hace una opción más saludable y at...",
+        "response_length": 760,
+        "time": 6.68,
+        "status": "success"
+      },
+      {
+        "question": "¿Cuánto tiempo tardan los Ivybears en mostrar resultados visibles?",
+        "response": "Los IvyBears Hair Vitamins generalmente muestran resultados visibles después de un uso constante de 3 a 6 meses. Es importante ser paciente y seguir la dosis recomendada de 2 gomitas al día para obten...",
+        "response_length": 855,
+        "time": 6.31,
+        "status": "success"
+      },
+      {
+        "question": "¿Están los Ivybears probados clínicamente para su eficacia?",
+        "response": "Los productos de IvyBears no están específicamente etiquetados como \"probados clínicamente\" en cuanto a su eficacia. Sin embargo, todos nuestros productos son fabricados en Alemania bajo estrictos est...",
+        "response_length": 992,
+        "time": 8.24,
+        "status": "success"
+      }
+    ]
+  }
+}

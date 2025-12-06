@@ -1,0 +1,1230 @@
+{
+  "total_voices": 107,
+  "languages": [
+    "en-US",
+    "en-GB",
+    "en-AU",
+    "en-IN",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "fr-CA",
+    "de-DE",
+    "it-IT",
+    "pt-BR",
+    "ja-JP",
+    "ko-KR",
+    "cmn-CN",
+    "cmn-HK",
+    "cmn-TW",
+    "da-DK",
+    "nl-NL",
+    "nb-NO",
+    "sv-SE",
+    "fi-FI",
+    "pl-PL",
+    "cs-CZ",
+    "el-GR",
+    "tr-TR",
+    "ru-RU",
+    "uk-UA",
+    "hu-HU",
+    "ro-RO",
+    "bg-BG",
+    "sk-SK",
+    "et-EE",
+    "lv-LV",
+    "lt-LT",
+    "ar-XA",
+    "he-IL",
+    "hi-IN",
+    "bn-IN",
+    "ta-IN",
+    "te-IN",
+    "ml-IN",
+    "kn-IN",
+    "gu-IN",
+    "mr-IN",
+    "pa-IN",
+    "ur-IN",
+    "id-ID",
+    "ms-MY",
+    "vi-VN",
+    "fil-PH",
+    "th-TH"
+  ],
+  "voices_by_language": {
+    "en-US": [
+      {
+        "name": "en-US-Wavenet-A",
+        "language_code": "en-US",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "en-US-Wavenet-C",
+        "language_code": "en-US",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "en-US-Wavenet-E",
+        "language_code": "en-US",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "en-US-Wavenet-F",
+        "language_code": "en-US",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "en-GB": [
+      {
+        "name": "en-GB-Wavenet-A",
+        "language_code": "en-GB",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "en-GB-Wavenet-C",
+        "language_code": "en-GB",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "en-GB-Wavenet-F",
+        "language_code": "en-GB",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "en-AU": [
+      {
+        "name": "en-AU-Wavenet-A",
+        "language_code": "en-AU",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "en-AU-Wavenet-C",
+        "language_code": "en-AU",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "en-IN": [
+      {
+        "name": "en-IN-Wavenet-A",
+        "language_code": "en-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "en-IN-Wavenet-C",
+        "language_code": "en-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "es-ES": [
+      {
+        "name": "es-ES-Wavenet-C",
+        "language_code": "es-ES",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "es-ES-Wavenet-D",
+        "language_code": "es-ES",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "es-US": [
+      {
+        "name": "es-US-Wavenet-A",
+        "language_code": "es-US",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "es-US-Wavenet-C",
+        "language_code": "es-US",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "fr-FR": [
+      {
+        "name": "fr-FR-Wavenet-A",
+        "language_code": "fr-FR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "fr-FR-Wavenet-C",
+        "language_code": "fr-FR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "fr-FR-Wavenet-E",
+        "language_code": "fr-FR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "fr-CA": [
+      {
+        "name": "fr-CA-Wavenet-A",
+        "language_code": "fr-CA",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "fr-CA-Wavenet-C",
+        "language_code": "fr-CA",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "de-DE": [
+      {
+        "name": "de-DE-Wavenet-A",
+        "language_code": "de-DE",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "de-DE-Wavenet-C",
+        "language_code": "de-DE",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "de-DE-Wavenet-F",
+        "language_code": "de-DE",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "it-IT": [
+      {
+        "name": "it-IT-Wavenet-A",
+        "language_code": "it-IT",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "it-IT-Wavenet-C",
+        "language_code": "it-IT",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "pt-BR": [
+      {
+        "name": "pt-BR-Wavenet-A",
+        "language_code": "pt-BR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "pt-BR-Wavenet-C",
+        "language_code": "pt-BR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "ja-JP": [
+      {
+        "name": "ja-JP-Wavenet-A",
+        "language_code": "ja-JP",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "ja-JP-Wavenet-C",
+        "language_code": "ja-JP",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "ja-JP-Wavenet-D",
+        "language_code": "ja-JP",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "ko-KR": [
+      {
+        "name": "ko-KR-Wavenet-A",
+        "language_code": "ko-KR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "ko-KR-Wavenet-C",
+        "language_code": "ko-KR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "cmn-CN": [
+      {
+        "name": "cmn-CN-Wavenet-A",
+        "language_code": "cmn-CN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "cmn-CN-Wavenet-C",
+        "language_code": "cmn-CN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "cmn-CN-Wavenet-D",
+        "language_code": "cmn-CN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "cmn-HK": [
+      {
+        "name": "cmn-HK-Wavenet-A",
+        "language_code": "cmn-HK",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "cmn-HK-Wavenet-C",
+        "language_code": "cmn-HK",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "cmn-TW": [
+      {
+        "name": "cmn-TW-Wavenet-A",
+        "language_code": "cmn-TW",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "cmn-TW-Wavenet-C",
+        "language_code": "cmn-TW",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "da-DK": [
+      {
+        "name": "da-DK-Wavenet-A",
+        "language_code": "da-DK",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "da-DK-Wavenet-C",
+        "language_code": "da-DK",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "da-DK-Wavenet-E",
+        "language_code": "da-DK",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "da-DK-Wavenet-F",
+        "language_code": "da-DK",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "nl-NL": [
+      {
+        "name": "nl-NL-Wavenet-A",
+        "language_code": "nl-NL",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "nl-NL-Wavenet-C",
+        "language_code": "nl-NL",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "nl-NL-Wavenet-E",
+        "language_code": "nl-NL",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "nb-NO": [
+      {
+        "name": "nb-NO-Wavenet-A",
+        "language_code": "nb-NO",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "nb-NO-Wavenet-C",
+        "language_code": "nb-NO",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "nb-NO-Wavenet-E",
+        "language_code": "nb-NO",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "sv-SE": [
+      {
+        "name": "sv-SE-Wavenet-A",
+        "language_code": "sv-SE",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "sv-SE-Wavenet-C",
+        "language_code": "sv-SE",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "sv-SE-Wavenet-E",
+        "language_code": "sv-SE",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "fi-FI": [
+      {
+        "name": "fi-FI-Wavenet-A",
+        "language_code": "fi-FI",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "pl-PL": [
+      {
+        "name": "pl-PL-Wavenet-A",
+        "language_code": "pl-PL",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "pl-PL-Wavenet-C",
+        "language_code": "pl-PL",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "pl-PL-Wavenet-E",
+        "language_code": "pl-PL",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "cs-CZ": [
+      {
+        "name": "cs-CZ-Wavenet-A",
+        "language_code": "cs-CZ",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "el-GR": [
+      {
+        "name": "el-GR-Wavenet-A",
+        "language_code": "el-GR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "tr-TR": [
+      {
+        "name": "tr-TR-Wavenet-A",
+        "language_code": "tr-TR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "tr-TR-Wavenet-C",
+        "language_code": "tr-TR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "tr-TR-Wavenet-E",
+        "language_code": "tr-TR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "ru-RU": [
+      {
+        "name": "ru-RU-Wavenet-A",
+        "language_code": "ru-RU",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "ru-RU-Wavenet-C",
+        "language_code": "ru-RU",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "ru-RU-Wavenet-E",
+        "language_code": "ru-RU",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "uk-UA": [
+      {
+        "name": "uk-UA-Wavenet-A",
+        "language_code": "uk-UA",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "hu-HU": [
+      {
+        "name": "hu-HU-Wavenet-A",
+        "language_code": "hu-HU",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "ro-RO": [
+      {
+        "name": "ro-RO-Wavenet-A",
+        "language_code": "ro-RO",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "bg-BG": [
+      {
+        "name": "bg-BG-Wavenet-A",
+        "language_code": "bg-BG",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "sk-SK": [
+      {
+        "name": "sk-SK-Wavenet-A",
+        "language_code": "sk-SK",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "et-EE": [
+      {
+        "name": "et-EE-Wavenet-A",
+        "language_code": "et-EE",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "lv-LV": [
+      {
+        "name": "lv-LV-Wavenet-A",
+        "language_code": "lv-LV",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "lt-LT": [
+      {
+        "name": "lt-LT-Wavenet-A",
+        "language_code": "lt-LT",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "ar-XA": [
+      {
+        "name": "ar-XA-Wavenet-A",
+        "language_code": "ar-XA",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "ar-XA-Wavenet-C",
+        "language_code": "ar-XA",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "he-IL": [
+      {
+        "name": "he-IL-Wavenet-A",
+        "language_code": "he-IL",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "he-IL-Wavenet-C",
+        "language_code": "he-IL",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "hi-IN": [
+      {
+        "name": "hi-IN-Wavenet-A",
+        "language_code": "hi-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "hi-IN-Wavenet-C",
+        "language_code": "hi-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "hi-IN-Wavenet-D",
+        "language_code": "hi-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "bn-IN": [
+      {
+        "name": "bn-IN-Wavenet-A",
+        "language_code": "bn-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "bn-IN-Wavenet-C",
+        "language_code": "bn-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "ta-IN": [
+      {
+        "name": "ta-IN-Wavenet-A",
+        "language_code": "ta-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "ta-IN-Wavenet-C",
+        "language_code": "ta-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "te-IN": [
+      {
+        "name": "te-IN-Wavenet-A",
+        "language_code": "te-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "te-IN-Wavenet-C",
+        "language_code": "te-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "ml-IN": [
+      {
+        "name": "ml-IN-Wavenet-A",
+        "language_code": "ml-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "ml-IN-Wavenet-C",
+        "language_code": "ml-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "kn-IN": [
+      {
+        "name": "kn-IN-Wavenet-A",
+        "language_code": "kn-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "kn-IN-Wavenet-C",
+        "language_code": "kn-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "gu-IN": [
+      {
+        "name": "gu-IN-Wavenet-A",
+        "language_code": "gu-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "gu-IN-Wavenet-C",
+        "language_code": "gu-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "mr-IN": [
+      {
+        "name": "mr-IN-Wavenet-A",
+        "language_code": "mr-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "mr-IN-Wavenet-C",
+        "language_code": "mr-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "pa-IN": [
+      {
+        "name": "pa-IN-Wavenet-A",
+        "language_code": "pa-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "pa-IN-Wavenet-C",
+        "language_code": "pa-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "ur-IN": [
+      {
+        "name": "ur-IN-Wavenet-A",
+        "language_code": "ur-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "ur-IN-Wavenet-C",
+        "language_code": "ur-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "id-ID": [
+      {
+        "name": "id-ID-Wavenet-A",
+        "language_code": "id-ID",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "id-ID-Wavenet-C",
+        "language_code": "id-ID",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "ms-MY": [
+      {
+        "name": "ms-MY-Wavenet-A",
+        "language_code": "ms-MY",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "ms-MY-Wavenet-C",
+        "language_code": "ms-MY",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "vi-VN": [
+      {
+        "name": "vi-VN-Wavenet-A",
+        "language_code": "vi-VN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "vi-VN-Wavenet-C",
+        "language_code": "vi-VN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "fil-PH": [
+      {
+        "name": "fil-PH-Wavenet-A",
+        "language_code": "fil-PH",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "fil-PH-Wavenet-C",
+        "language_code": "fil-PH",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ],
+    "th-TH": [
+      {
+        "name": "th-TH-Wavenet-A",
+        "language_code": "th-TH",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      },
+      {
+        "name": "th-TH-Wavenet-C",
+        "language_code": "th-TH",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "WAVENET",
+        "supported_engines": [
+          "WAVENET"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+🐻 IvyBears Product URL Check Report
+==================================================
+Total URLs checked: 24
+✅ Working: 0
+❌ 404 Errors: 8
+⚠️  'Seite nicht gefunden': 16
+🔄 Redirected: 0
+💥 Other Errors: 0
+
+❌ URLs returning 404 errors:
+------------------------------
+  • https://www.ivybears.de/products/ivybears-boost-energy-3er-pack
+  • https://www.ivybears.de/products/ivybears-restful-sleep-6er-pack
+  • https://www.ivybears.de/products/ivybears-superpower-kids-2er-pack
+  • https://www.ivybears.de/products/selflove-womens-hair-boost-immune-restful-sleep-vibrant-skin-set
+  • https://www.ivybears.de/products/vibrant-skin-womens-hair-vitamins-3er-set
+  • https://www.ivybears.de/products/women-s-hair-vitamins
+  • https://www.ivybears.de/products/womens-hair-vibrant-skin-restful-sleep
+  • https://www.ivybears.de/products/womens-hair-vitamins-vibrant-skin-boost-immune
+
+⚠️  URLs with 'Seite nicht gefunden' content:
+----------------------------------------
+  • https://www.ivybears.de/products/boost-energy-1
+  • https://www.ivybears.de/products/ivybears-boost-energy
+  • https://www.ivybears.de/products/ivybears-boost-immune
+  • https://www.ivybears.de/products/ivybears-boost-tan
+  • https://www.ivybears.de/products/ivybears-mens-hair-vitamins
+  • https://www.ivybears.de/products/ivybears-protein-boost
+  • https://www.ivybears.de/products/ivybears-restful-sleep
+  • https://www.ivybears.de/products/ivybears-stress-relief
+  • https://www.ivybears.de/products/ivybears-superpower-kids
+  • https://www.ivybears.de/products/ivybears-vibrant-skin
+  • https://www.ivybears.de/products/ivybears-womens-hair-professional
+  • https://www.ivybears.de/products/restful-sleep-1
+  • https://www.ivybears.de/products/selflove
+  • https://www.ivybears.de/products/women-s-hair-vibrant-skin-restful-sleep
+  • https://www.ivybears.de/products/women-s-hair-vitamins-2er-set
+  • https://www.ivybears.de/products/women-s-hair-vitamins-vibrant-skin-boost-immune
+
+🔧 Suggestions for fixing broken URLs:
+-----------------------------------
+1. Check if products have been renamed or moved
+2. Update product URLs in the following files:
+   - chatbot/ada_product_recommendations.py
+   - chatbot/product_recommendations.py
+3. Consider implementing URL validation in the codebase
+4. Set up automated URL monitoring

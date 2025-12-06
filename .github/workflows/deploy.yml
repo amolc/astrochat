@@ -1,0 +1,71 @@
+name: Deploy to Aws Staging Server with aws
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        
+      - name: Deploy to Aws Staging Server
+        env:
+          PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          HOSTNAME: reg-stage.ivybears.ai
+          USER_NAME: ubuntu
+      
+        run: |
+          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+          ssh -i private_key -o StrictHostKeyChecking=no ${USER_NAME}@${HOSTNAME} << 'EOF'
+            # Navigate to repository directory
+            cd /home/ubuntu/repos/ivybears-chatbot
+            
+            # Pull latest changes from main branch
+            git fetch origin
+            git checkout main
+            git pull origin main
+            
+            # Show latest commit for verification
+            echo "Latest commit:"
+            git log -1 --oneline
+            
+            # Activate virtual environment and install/update dependencies
+            cd /home/ubuntu/ivybears-chatbot
+            source venv/bin/activate
+            pip install -r requirements.txt
+            
+            # Run database migrations
+            python manage.py migrate --settings=ivybears.settings
+            
+            # Collect static files
+            python manage.py collectstatic --noinput --settings=ivybears.settings
+            
+            # Copy updated code to project directory (including all necessary files)
+            echo "Updating project files..."
+            sudo rsync -av \
+              --exclude='.git/' \
+              --exclude='venv/' \
+              --exclude='logs/' \
+              --exclude='__pycache__/' \
+              --exclude='*.pyc' \
+              --exclude='db.sqlite3' \
+              --exclude='qdrant_debug.log' \
+              --exclude='gunicorn*.log' \
+              --exclude='gunicorn.pid' \
+              --exclude='.qodo/' \
+              --exclude='debug_*.py' \
+              --exclude='test_*.py' \
+              --exclude='temp_*.py' \
+              --exclude='performance_test.py' \
+              --exclude='fix_*.py' \
+              /home/ubuntu/repos/ivybears-chatbot/ /home/ubuntu/ivybears-chatbot/
+            
+            # Restart services
+            echo "Restarting services..."
+            pm2 restart all
+            echo "Deployment completed successfully!"
+          EOF

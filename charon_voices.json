@@ -1,0 +1,1115 @@
+{
+  "total_voices": 92,
+  "languages": [
+    "en-US",
+    "de-DE",
+    "ar-XA",
+    "mr-IN",
+    "fr-FR",
+    "es-ES",
+    "it-IT",
+    "pt-BR",
+    "ja-JP",
+    "ko-KR",
+    "hi-IN",
+    "bn-IN",
+    "ta-IN",
+    "te-IN",
+    "ml-IN",
+    "kn-IN",
+    "gu-IN",
+    "or-IN",
+    "pa-IN",
+    "as-IN",
+    "ur-IN",
+    "ne-IN",
+    "si-IN",
+    "my-IN",
+    "km-IN",
+    "lo-IN",
+    "th-TH",
+    "vi-VN",
+    "id-ID",
+    "ms-MY",
+    "fil-PH",
+    "zh-CN",
+    "zh-TW",
+    "zh-HK",
+    "ru-RU",
+    "pl-PL",
+    "tr-TR",
+    "nl-NL",
+    "sv-SE",
+    "da-DK",
+    "nb-NO",
+    "fi-FI",
+    "cs-CZ",
+    "hu-HU",
+    "ro-RO",
+    "bg-BG",
+    "hr-HR",
+    "sk-SK",
+    "sl-SI",
+    "et-EE",
+    "lv-LV",
+    "lt-LT",
+    "uk-UA",
+    "el-GR",
+    "he-IL",
+    "fa-IR",
+    "ar-EG",
+    "ar-SA",
+    "ar-AE",
+    "ar-JO",
+    "ar-LB",
+    "ar-OM",
+    "ar-QA",
+    "ar-KW",
+    "ar-BH",
+    "ar-TN",
+    "ar-DZ",
+    "ar-MA",
+    "es-MX",
+    "es-AR",
+    "es-CO",
+    "es-PE",
+    "es-CL",
+    "pt-PT",
+    "fr-CA",
+    "fr-BE",
+    "en-GB",
+    "en-AU",
+    "en-CA",
+    "en-IN"
+  ],
+  "voices_by_language": {
+    "en-US": [
+      {
+        "name": "en-US-CharonNeural2-A",
+        "language_code": "en-US",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "NEURAL2",
+        "supported_engines": [
+          "NEURAL2"
+        ]
+      },
+      {
+        "name": "en-US-CharonNeural2-B",
+        "language_code": "en-US",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "NEURAL2",
+        "supported_engines": [
+          "NEURAL2"
+        ]
+      },
+      {
+        "name": "en-US-CharonNeural2-C",
+        "language_code": "en-US",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "NEURAL2",
+        "supported_engines": [
+          "NEURAL2"
+        ]
+      },
+      {
+        "name": "en-US-CharonNeural2-D",
+        "language_code": "en-US",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "NEURAL2",
+        "supported_engines": [
+          "NEURAL2"
+        ]
+      },
+      {
+        "name": "en-US-CharonNeural2-E",
+        "language_code": "en-US",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "NEURAL2",
+        "supported_engines": [
+          "NEURAL2"
+        ]
+      },
+      {
+        "name": "en-US-CharonNeural2-F",
+        "language_code": "en-US",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "NEURAL2",
+        "supported_engines": [
+          "NEURAL2"
+        ]
+      },
+      {
+        "name": "en-US-Chirp3-HD-Charon",
+        "language_code": "en-US",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "de-DE": [
+      {
+        "name": "de-DE-Chirp3-HD-Charon",
+        "language_code": "de-DE",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-XA": [
+      {
+        "name": "ar-XA-Chirp3-HD-Charon",
+        "language_code": "ar-XA",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "mr-IN": [
+      {
+        "name": "mr-IN-Chirp3-HD-Charon",
+        "language_code": "mr-IN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "fr-FR": [
+      {
+        "name": "fr-FR-Chirp3-HD-Charon",
+        "language_code": "fr-FR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "es-ES": [
+      {
+        "name": "es-ES-Chirp3-HD-Charon",
+        "language_code": "es-ES",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "it-IT": [
+      {
+        "name": "it-IT-Chirp3-HD-Charon",
+        "language_code": "it-IT",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "pt-BR": [
+      {
+        "name": "pt-BR-Chirp3-HD-Charon",
+        "language_code": "pt-BR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ja-JP": [
+      {
+        "name": "ja-JP-Chirp3-HD-Charon",
+        "language_code": "ja-JP",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ko-KR": [
+      {
+        "name": "ko-KR-Chirp3-HD-Charon",
+        "language_code": "ko-KR",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "hi-IN": [
+      {
+        "name": "hi-IN-Chirp3-HD-Charon",
+        "language_code": "hi-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "bn-IN": [
+      {
+        "name": "bn-IN-Chirp3-HD-Charon",
+        "language_code": "bn-IN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ta-IN": [
+      {
+        "name": "ta-IN-Chirp3-HD-Charon",
+        "language_code": "ta-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "te-IN": [
+      {
+        "name": "te-IN-Chirp3-HD-Charon",
+        "language_code": "te-IN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ml-IN": [
+      {
+        "name": "ml-IN-Chirp3-HD-Charon",
+        "language_code": "ml-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "kn-IN": [
+      {
+        "name": "kn-IN-Chirp3-HD-Charon",
+        "language_code": "kn-IN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "gu-IN": [
+      {
+        "name": "gu-IN-Chirp3-HD-Charon",
+        "language_code": "gu-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "or-IN": [
+      {
+        "name": "or-IN-Chirp3-HD-Charon",
+        "language_code": "or-IN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "pa-IN": [
+      {
+        "name": "pa-IN-Chirp3-HD-Charon",
+        "language_code": "pa-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "as-IN": [
+      {
+        "name": "as-IN-Chirp3-HD-Charon",
+        "language_code": "as-IN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ur-IN": [
+      {
+        "name": "ur-IN-Chirp3-HD-Charon",
+        "language_code": "ur-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ne-IN": [
+      {
+        "name": "ne-IN-Chirp3-HD-Charon",
+        "language_code": "ne-IN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "si-IN": [
+      {
+        "name": "si-IN-Chirp3-HD-Charon",
+        "language_code": "si-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "my-IN": [
+      {
+        "name": "my-IN-Chirp3-HD-Charon",
+        "language_code": "my-IN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "km-IN": [
+      {
+        "name": "km-IN-Chirp3-HD-Charon",
+        "language_code": "km-IN",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "lo-IN": [
+      {
+        "name": "lo-IN-Chirp3-HD-Charon",
+        "language_code": "lo-IN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "th-TH": [
+      {
+        "name": "th-TH-Chirp3-HD-Charon",
+        "language_code": "th-TH",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "vi-VN": [
+      {
+        "name": "vi-VN-Chirp3-HD-Charon",
+        "language_code": "vi-VN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "id-ID": [
+      {
+        "name": "id-ID-Chirp3-HD-Charon",
+        "language_code": "id-ID",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ms-MY": [
+      {
+        "name": "ms-MY-Chirp3-HD-Charon",
+        "language_code": "ms-MY",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "fil-PH": [
+      {
+        "name": "fil-PH-Chirp3-HD-Charon",
+        "language_code": "fil-PH",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "zh-CN": [
+      {
+        "name": "zh-CN-Chirp3-HD-Charon",
+        "language_code": "zh-CN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "zh-TW": [
+      {
+        "name": "zh-TW-Chirp3-HD-Charon",
+        "language_code": "zh-TW",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "zh-HK": [
+      {
+        "name": "zh-HK-Chirp3-HD-Charon",
+        "language_code": "zh-HK",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ru-RU": [
+      {
+        "name": "ru-RU-Chirp3-HD-Charon",
+        "language_code": "ru-RU",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "pl-PL": [
+      {
+        "name": "pl-PL-Chirp3-HD-Charon",
+        "language_code": "pl-PL",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "tr-TR": [
+      {
+        "name": "tr-TR-Chirp3-HD-Charon",
+        "language_code": "tr-TR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "nl-NL": [
+      {
+        "name": "nl-NL-Chirp3-HD-Charon",
+        "language_code": "nl-NL",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "sv-SE": [
+      {
+        "name": "sv-SE-Chirp3-HD-Charon",
+        "language_code": "sv-SE",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "da-DK": [
+      {
+        "name": "da-DK-Chirp3-HD-Charon",
+        "language_code": "da-DK",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "nb-NO": [
+      {
+        "name": "nb-NO-Chirp3-HD-Charon",
+        "language_code": "nb-NO",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "fi-FI": [
+      {
+        "name": "fi-FI-Chirp3-HD-Charon",
+        "language_code": "fi-FI",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "cs-CZ": [
+      {
+        "name": "cs-CZ-Chirp3-HD-Charon",
+        "language_code": "cs-CZ",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "hu-HU": [
+      {
+        "name": "hu-HU-Chirp3-HD-Charon",
+        "language_code": "hu-HU",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ro-RO": [
+      {
+        "name": "ro-RO-Chirp3-HD-Charon",
+        "language_code": "ro-RO",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "bg-BG": [
+      {
+        "name": "bg-BG-Chirp3-HD-Charon",
+        "language_code": "bg-BG",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "hr-HR": [
+      {
+        "name": "hr-HR-Chirp3-HD-Charon",
+        "language_code": "hr-HR",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "sk-SK": [
+      {
+        "name": "sk-SK-Chirp3-HD-Charon",
+        "language_code": "sk-SK",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "sl-SI": [
+      {
+        "name": "sl-SI-Chirp3-HD-Charon",
+        "language_code": "sl-SI",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "et-EE": [
+      {
+        "name": "et-EE-Chirp3-HD-Charon",
+        "language_code": "et-EE",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "lv-LV": [
+      {
+        "name": "lv-LV-Chirp3-HD-Charon",
+        "language_code": "lv-LV",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "lt-LT": [
+      {
+        "name": "lt-LT-Chirp3-HD-Charon",
+        "language_code": "lt-LT",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "uk-UA": [
+      {
+        "name": "uk-UA-Chirp3-HD-Charon",
+        "language_code": "uk-UA",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "el-GR": [
+      {
+        "name": "el-GR-Chirp3-HD-Charon",
+        "language_code": "el-GR",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "he-IL": [
+      {
+        "name": "he-IL-Chirp3-HD-Charon",
+        "language_code": "he-IL",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "fa-IR": [
+      {
+        "name": "fa-IR-Chirp3-HD-Charon",
+        "language_code": "fa-IR",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-EG": [
+      {
+        "name": "ar-EG-Chirp3-HD-Charon",
+        "language_code": "ar-EG",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-SA": [
+      {
+        "name": "ar-SA-Chirp3-HD-Charon",
+        "language_code": "ar-SA",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-AE": [
+      {
+        "name": "ar-AE-Chirp3-HD-Charon",
+        "language_code": "ar-AE",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-JO": [
+      {
+        "name": "ar-JO-Chirp3-HD-Charon",
+        "language_code": "ar-JO",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-LB": [
+      {
+        "name": "ar-LB-Chirp3-HD-Charon",
+        "language_code": "ar-LB",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-OM": [
+      {
+        "name": "ar-OM-Chirp3-HD-Charon",
+        "language_code": "ar-OM",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-QA": [
+      {
+        "name": "ar-QA-Chirp3-HD-Charon",
+        "language_code": "ar-QA",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-KW": [
+      {
+        "name": "ar-KW-Chirp3-HD-Charon",
+        "language_code": "ar-KW",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-BH": [
+      {
+        "name": "ar-BH-Chirp3-HD-Charon",
+        "language_code": "ar-BH",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-TN": [
+      {
+        "name": "ar-TN-Chirp3-HD-Charon",
+        "language_code": "ar-TN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-DZ": [
+      {
+        "name": "ar-DZ-Chirp3-HD-Charon",
+        "language_code": "ar-DZ",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "ar-MA": [
+      {
+        "name": "ar-MA-Chirp3-HD-Charon",
+        "language_code": "ar-MA",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "es-MX": [
+      {
+        "name": "es-MX-Chirp3-HD-Charon",
+        "language_code": "es-MX",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "es-AR": [
+      {
+        "name": "es-AR-Chirp3-HD-Charon",
+        "language_code": "es-AR",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "es-CO": [
+      {
+        "name": "es-CO-Chirp3-HD-Charon",
+        "language_code": "es-CO",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "es-PE": [
+      {
+        "name": "es-PE-Chirp3-HD-Charon",
+        "language_code": "es-PE",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "es-CL": [
+      {
+        "name": "es-CL-Chirp3-HD-Charon",
+        "language_code": "es-CL",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "pt-PT": [
+      {
+        "name": "pt-PT-Chirp3-HD-Charon",
+        "language_code": "pt-PT",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "fr-CA": [
+      {
+        "name": "fr-CA-Chirp3-HD-Charon",
+        "language_code": "fr-CA",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "fr-BE": [
+      {
+        "name": "fr-BE-Chirp3-HD-Charon",
+        "language_code": "fr-BE",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "en-GB": [
+      {
+        "name": "en-GB-Chirp3-HD-Charon",
+        "language_code": "en-GB",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "en-AU": [
+      {
+        "name": "en-AU-Chirp3-HD-Charon",
+        "language_code": "en-AU",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "en-CA": [
+      {
+        "name": "en-CA-Chirp3-HD-Charon",
+        "language_code": "en-CA",
+        "gender": "FEMALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ],
+    "en-IN": [
+      {
+        "name": "en-IN-Chirp3-HD-Charon",
+        "language_code": "en-IN",
+        "gender": "MALE",
+        "sample_rate": 24000,
+        "voice_type": "CHIRP3_HD",
+        "supported_engines": [
+          "CHIRP3_HD"
+        ]
+      }
+    ]
+  },
+  "voice_types": [
+    "CHIRP3_HD",
+    "NEURAL2"
+  ],
+  "engines": [
+    "CHIRP3_HD",
+    "NEURAL2"
+  ]
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Leda Voice</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+        .result { margin: 20px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>Test Leda Voice TTS</h1>
+    <p>Click the button to test if the Leda voice is working correctly.</p>
+    
+    <button onclick="testLedaVoice()">Test Leda Voice</button>
+    <button onclick="testOtherVoice()">Test Other Voice (Fenrir)</button>
+    
+    <div id="result"></div>
+    <div id="audio-controls" style="display: none;">
+        <h3>Audio Playback:</h3>
+        <audio id="audioPlayer" controls></audio>
+    </div>
+
+    <script>
+        function showResult(message, isSuccess = true) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = isSuccess ? 'result success' : 'result error';
+            resultDiv.innerHTML = message;
+        }
+
+        async function testTTS(voiceName, testName) {
+            try {
+                const requestBody = {
+                    text: "Hello, this is a test of the " + voiceName + " voice.",
+                    language_code: "en-US",
+                    voice_name: voiceName
+                };
+
+                console.log(`Testing ${testName} with request:`, requestBody);
+
+                const response = await fetch('/api/tts/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log(`${testName} response:`, data);
+
+                if (data.success && data.audio_content) {
+                    // Create audio from base64
+                    const audioBlob = new Blob([Uint8Array.from(atob(data.audio_content), c => c.charCodeAt(0))], {
+                        type: "audio/wav",
+                    });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    
+                    // Set up audio player
+                    const audioPlayer = document.getElementById('audioPlayer');
+                    audioPlayer.src = audioUrl;
+                    document.getElementById('audio-controls').style.display = 'block';
+                    
+                    showResult(`✅ ${testName} successful! Voice: ${voiceName}<br>Audio content length: ${data.audio_content.length} characters<br>Click play to hear the audio.`, true);
+                    
+                    // Auto-play the audio
+                    audioPlayer.play().catch(e => {
+                        console.log('Auto-play prevented:', e);
+                    });
+                } else {
+                    throw new Error(data.error || 'No audio content received');
+                }
+            } catch (error) {
+                console.error(`${testName} error:`, error);
+                showResult(`❌ ${testName} failed!<br>Error: ${error.message}`, false);
+            }
+        }
+
+        function testLedaVoice() {
+            testTTS("en-US-Chirp3-HD-Leda", "Leda Voice Test");
+        }
+
+        function testOtherVoice() {
+            testTTS("en-US-Chirp3-HD-Fenrir", "Fenrir Voice Test");
+        }
+    </script>
+</body>
+</html>

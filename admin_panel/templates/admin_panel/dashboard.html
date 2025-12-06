@@ -1,0 +1,323 @@
+{% extends "admin_panel/base.html" %}
+
+{% block title %}{{ title }} - IvyBears Admin{% endblock %}
+
+{% block content %}
+    <div class="dashboard-header">
+        <div class="dashboard-title">
+            <h1>IvyBears Admin Dashboard</h1>
+            <p>Comprehensive system overview and management</p>
+        </div>
+        <div class="dashboard-actions">
+            <button class="btn btn-primary refresh-btn" onclick="location.reload();">
+                <i class="fas fa-sync-alt"></i> Refresh Data
+            </button>
+        </div>
+    </div>
+    
+    <div class="dashboard-container">
+        <!-- Summary Cards -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Users</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_users }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-users fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Documents</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_documents }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-file-alt fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Chat Sessions</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_sessions }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-comments fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Messages</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_messages }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-envelope fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Access -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Quick Access</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="quick-access-grid">
+                            <a href="{% url 'admin_panel:admin_chat_messages' %}" class="quick-access-item">
+                                <div class="quick-access-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="quick-access-label">Chat Messages</div>
+                            </a>
+                            <a href="{% url 'admin_panel:admin_documents' %}" class="quick-access-item">
+                                <div class="quick-access-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="quick-access-label">Documents</div>
+                            </a>
+                            <a href="{% url 'admin_panel:admin_users' %}" class="quick-access-item">
+                                <div class="quick-access-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="quick-access-label">Users</div>
+                            </a>
+                            <a href="{% url 'admin_panel:vector_cache_list' %}" class="quick-access-item">
+                                <div class="quick-access-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div class="quick-access-label">Vector Cache</div>
+                            </a>
+                            <a href="{% url 'admin_panel:vector_stats' %}" class="quick-access-item">
+                                <div class="quick-access-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div class="quick-access-label">Statistics</div>
+                            </a>
+                            <a href="{% url 'admin_panel:admin_settings' %}" class="quick-access-item">
+                                <div class="quick-access-icon">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <div class="quick-access-label">Settings</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Row -->
+        <div class="row">
+            <!-- Vector Cache Statistics -->
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                        <h6 class="m-0 font-weight-bold text-primary">Vector Database Cache</h6>
+                        <div class="dropdown no-arrow">
+                            <a class="dropdown-toggle" href="#" role="button" id="vectorStatsDropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="vectorStatsDropdown">
+                                <a class="dropdown-item" href="{% url 'admin_panel:vector_stats' %}">View Details</a>
+                                <a class="dropdown-item" href="{% url 'admin_panel:vector_cache_list' %}">Manage Cache</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        {% if vector_stats.error %}
+                            <div class="alert alert-danger">
+                                {{ vector_stats.error }}
+                            </div>
+                        {% else %}
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="vector-stat-card">
+                                        <div class="vector-stat-icon">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <div class="vector-stat-info">
+                                            <h4>{{ vector_stats.total_cached_entries }}</h4>
+                                            <span>Cached Entries</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="vector-stat-card">
+                                        <div class="vector-stat-icon">
+                                            <i class="fas fa-bullseye"></i>
+                                        </div>
+                                        <div class="vector-stat-info">
+                                            <h4>{{ vector_stats.total_cache_hits }}</h4>
+                                            <span>Cache Hits</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="vector-stat-card">
+                                        <div class="vector-stat-icon">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                        <div class="vector-stat-info">
+                                            <h4>{{ vector_stats.avg_response_time|floatformat:3 }}ms</h4>
+                                            <span>Avg Response Time</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="vector-stat-card">
+                                        <div class="vector-stat-icon">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                        <div class="vector-stat-info">
+                                            <h4>{{ vector_stats.unique_sessions_served }}</h4>
+                                            <span>Sessions Served</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {% if vector_stats.entries_by_assistant %}
+                                <div class="mt-4">
+                                    <h6 class="font-weight-bold">Entries by Assistant</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Assistant</th>
+                                                    <th class="text-right">Entries</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for assistant, count in vector_stats.entries_by_assistant.items %}
+                                                <tr>
+                                                    <td>{{ assistant }}</td>
+                                                    <td class="text-right">{{ count }}</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Recent Chat Sessions</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-list">
+                            {% for session in recent_sessions %}
+                                <div class="activity-item d-flex justify-content-between align-items-center">
+                                    <div class="activity-content">
+                                        <div class="activity-title">
+                                            <i class="fas fa-comment-dots text-info mr-2"></i>
+                                            Session {{ session.session_id|truncatechars:15 }}
+                                        </div>
+                                        <div class="activity-subtitle">
+                                            {{ session.total_messages }} messages | IP: {{ session.user_ip|default:"Unknown" }}
+                                        </div>
+                                    </div>
+                                    <div class="activity-time">
+                                        <span class="badge bg-light text-dark">{{ session.started_at|timesince }} ago</span>
+                                    </div>
+                                </div>
+                            {% empty %}
+                                <div class="text-center py-3">
+                                    <i class="fas fa-info-circle text-info mb-3 fa-2x"></i>
+                                    <p class="mb-0">No recent sessions found</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="text-center mt-3">
+                            <a href="{% url 'admin_panel:admin_chat_messages' %}" class="btn btn-sm btn-primary">
+                                View All Sessions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Messages -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                        <h6 class="m-0 font-weight-bold text-primary">Recent Messages</h6>
+                        <a href="{% url 'admin_panel:admin_chat_messages' %}" class="btn btn-sm btn-primary">
+                            View All
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Content</th>
+                                        <th>Session</th>
+                                        <th>Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for message in recent_messages %}
+                                        <tr>
+                                            <td>
+                                                <span class="badge {% if message.message_type == 'user' %}bg-primary{% else %}bg-success{% endif %}">
+                                                    {{ message.message_type|capfirst }}
+                                                </span>
+                                            </td>
+                                            <td>{{ message.content|truncatechars:80 }}</td>
+                                            <td>{{ message.session_id|truncatechars:15 }}</td>
+                                            <td>{{ message.timestamp|timesince }} ago</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="4" class="text-center">No recent messages found</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+    </div>
+{% endblock %}
